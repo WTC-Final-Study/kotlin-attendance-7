@@ -70,16 +70,26 @@ enum class WTCSchedule(
         return diff.coerceAtLeast(0)
     }
 
+    fun isInRange(time: LocalTime): Boolean {
+        return campusTime.contains(time)
+    }
+
     companion object {
 
         fun getLateTime(date: LocalDate, time: LocalTime?): Int {
-
             val target = entries.firstOrNull { it.dayOfWeek == date.dayOfWeek }
                 ?: return Int.MAX_VALUE //주말인 경우
 
             if (time == null) return Int.MAX_VALUE //출석하지 않은 경우
 
             return target.calculateLateTime(time)
+        }
+
+        fun isOnCampusTime(date: LocalDate, time: LocalTime): Boolean {
+            val target = entries.firstOrNull { it.dayOfWeek == date.dayOfWeek }
+                ?: return false
+
+            return target.isInRange(time)
         }
     }
 }
