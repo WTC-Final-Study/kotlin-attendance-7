@@ -2,6 +2,7 @@ package attendance.domain.model.schedule
 
 import attendance.domain.model.schedule.TimeRange
 import java.time.DayOfWeek
+import java.time.LocalDate
 import java.time.LocalTime
 
 enum class WTCSchedule(
@@ -61,5 +62,24 @@ enum class WTCSchedule(
             LocalTime.of(8, 0),
             LocalTime.of(23, 0)
         )
-    )
+    );
+
+    fun calculateLateTime(time: LocalTime): Int {
+        val diff = educationTime.getDiffWithStart(time)
+
+        return diff.coerceAtLeast(0)
+    }
+
+    companion object {
+
+        fun getLateTime(date: LocalDate, time: LocalTime?): Int {
+
+            val target = entries.firstOrNull { it.dayOfWeek == date.dayOfWeek }
+                ?: return Int.MAX_VALUE //주말인 경우
+
+            if (time == null) return Int.MAX_VALUE //출석하지 않은 경우
+
+            return target.calculateLateTime(time)
+        }
+    }
 }
