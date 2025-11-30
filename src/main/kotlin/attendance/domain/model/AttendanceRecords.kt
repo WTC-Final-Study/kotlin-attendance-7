@@ -2,13 +2,11 @@ package attendance.domain.model
 
 import java.time.LocalDate
 
-class AttendanceRecords(
+class AttendanceRecords private constructor(
     private val attendances: MutableList<Attendance>
 ) {
-    private val crews = attendances.map { it.name }.toSet()
-
     fun existsName(name: String): Boolean {
-        return crews.contains(name)
+        return attendances.any { it.name == name }
     }
 
     fun isAlreadyAttended(name: String, date: LocalDate): Boolean {
@@ -36,13 +34,19 @@ class AttendanceRecords(
         attendances[idx] = new
     }
 
-    fun getAttendancesByName(name: String): List<Attendance> {
+    fun getAttendanceEntriesByName(name: String): List<AttendanceEntry> {
         return attendances.filter {
             it.name == name
-        }
+        }.map { it.entry }
     }
 
     fun getAllAttendances(): List<Attendance> {
         return attendances.toList()
+    }
+
+    companion object {
+        fun from(attendances: List<Attendance>): AttendanceRecords {
+            return AttendanceRecords(attendances.toMutableList())
+        }
     }
 }
