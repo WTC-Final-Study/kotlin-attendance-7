@@ -3,7 +3,7 @@ package attendance.data
 import attendance.domain.model.Attendance
 import attendance.domain.model.AttendanceEntry
 
-class AttendanceRepository{
+class AttendanceRepository {
     fun getAttendances(): List<Attendance> {
         val rawData = CsvReader.loadAttendance()
 

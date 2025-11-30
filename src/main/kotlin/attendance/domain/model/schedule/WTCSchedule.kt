@@ -1,5 +1,6 @@
-package attendance.domain.model
+package attendance.domain.model.schedule
 
+import attendance.domain.model.schedule.TimeRange
 import java.time.DayOfWeek
 import java.time.LocalTime
 

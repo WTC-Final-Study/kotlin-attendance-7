@@ -1,4 +1,4 @@
-package attendance.domain.model
+package attendance.domain.model.schedule
 
 import java.time.LocalTime
 
