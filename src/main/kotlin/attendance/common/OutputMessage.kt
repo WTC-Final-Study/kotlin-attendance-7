@@ -1,4 +1,4 @@
-package attendance.view
+package attendance.common
 
 enum class OutputMessage(val text: String) {
     MENU_TITLE("오늘은 %s입니다. 기능을 선택해 주세요."),

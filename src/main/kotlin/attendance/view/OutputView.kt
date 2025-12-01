@@ -1,6 +1,7 @@
 package attendance.view
 
 import attendance.common.DateMapper.toUiString
+import attendance.common.OutputMessage
 import attendance.domain.model.AttendanceChange
 import attendance.domain.model.AttendanceEntry
 import attendance.domain.model.AttendanceStatus
@@ -98,9 +99,5 @@ object OutputView {
                 )
             )
         }
-    }
-
-    fun displayError(message: String) {
-        println(message)
     }
 }

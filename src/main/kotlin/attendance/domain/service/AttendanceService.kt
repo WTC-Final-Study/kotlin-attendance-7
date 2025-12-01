@@ -1,7 +1,13 @@
-package attendance.domain.model
+package attendance.domain.service
 
 import attendance.common.ErrorType
 import attendance.data.AttendanceRepository
+import attendance.domain.model.Attendance
+import attendance.domain.model.AttendanceChange
+import attendance.domain.model.AttendanceEntry
+import attendance.domain.model.AttendanceRecords
+import attendance.domain.model.CrewAttendance
+import attendance.domain.model.PenaltyLevel
 import attendance.domain.model.schedule.Holiday
 import attendance.domain.model.schedule.WTCSchedule
 import java.time.DayOfWeek
@@ -12,19 +18,19 @@ class AttendanceService(
     private val attendanceRepository: AttendanceRepository = AttendanceRepository()
 ) {
     private val records: AttendanceRecords =
-        AttendanceRecords.from(attendanceRepository.getAttendances())
+        AttendanceRecords.Companion.from(attendanceRepository.getAttendances())
 
     fun validateAttendableDate(date: LocalDate) {
         require(isAttendableDate(date)) { ErrorType.NOT_SCHOOL_DAY.format(date) }
     }
 
     fun validateAttendableTime(date: LocalDate, time: LocalTime) {
-        require(WTCSchedule.isOnCampusTime(date, time)) { ErrorType.NOT_CAMPUS_TIME }
+        require(WTCSchedule.Companion.isOnCampusTime(date, time)) { ErrorType.NOT_CAMPUS_TIME }
     }
 
     private fun isAttendableDate(date: LocalDate): Boolean {
         val dayOfWeek = date.dayOfWeek
-        return !Holiday.isOnHoliday(date) && dayOfWeek != DayOfWeek.SATURDAY && dayOfWeek != DayOfWeek.SUNDAY
+        return !Holiday.Companion.isOnHoliday(date) && dayOfWeek != DayOfWeek.SATURDAY && dayOfWeek != DayOfWeek.SUNDAY
     }
 
     fun validateAttendableCrew(name: String, date: LocalDate) {

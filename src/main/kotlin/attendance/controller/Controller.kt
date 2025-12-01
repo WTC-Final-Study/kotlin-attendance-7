@@ -1,6 +1,6 @@
 package attendance.controller
 
-import attendance.domain.model.AttendanceService
+import attendance.domain.service.AttendanceService
 import attendance.view.InputView
 import attendance.view.OutputView
 import camp.nextstep.edu.missionutils.DateTimes
