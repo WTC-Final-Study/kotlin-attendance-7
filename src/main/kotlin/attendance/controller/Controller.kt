@@ -6,6 +6,7 @@ import attendance.view.InputView
 import attendance.view.OutputView
 import java.time.LocalDate
 import java.time.LocalTime
+import java.time.YearMonth
 
 class Controller {
     lateinit var service: AttendanceService
@@ -56,7 +57,7 @@ class Controller {
         return retryUntilValid {
             val input = InputView.read()
             val name = InputParser.parseName(input)
-            service.validateName(name)
+            service.validateAttendableCrew(name, today)
             name
         }
     }
@@ -72,7 +73,41 @@ class Controller {
     }
 
     private fun startEdit() {
+        val name = getEditName()
+        val date = getEditDate()
+        val time = getEditTime(date)
+        val result = service.editAttendance(name, date, time)
+        OutputView.displayEditResult(result)
+    }
 
+    private fun getEditName(): String {
+        OutputView.displayEditNamePrompt()
+        return retryUntilValid {
+            val input = InputView.read()
+            val name = InputParser.parseName(input)
+            service.validateName(name)
+            name
+        }
+    }
+
+    private fun getEditDate(): LocalDate {
+        OutputView.displayEditDatePrompt()
+        return retryUntilValid {
+            val input = InputView.read()
+            val date = InputParser.parseDate(YearMonth.from(today), input)
+            service.validateEditDate(today, date)
+            date
+        }
+    }
+
+    private fun getEditTime(date: LocalDate): LocalTime {
+        OutputView.displayEditTimePrompt()
+        return retryUntilValid {
+            val input = InputView.read()
+            val time = InputParser.parseTime(input)
+            service.validateAttendableTime(date, time)
+            time
+        }
     }
 
     private fun startCheckAttendance() {
