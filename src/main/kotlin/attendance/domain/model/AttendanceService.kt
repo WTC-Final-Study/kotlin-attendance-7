@@ -109,9 +109,10 @@ class AttendanceService(
             CrewAttendance(name, filledEntries)
         }
 
-        return crews.filter { it.penaltyLevel != null }
+        return crews.filter { it.penaltyLevel != PenaltyLevel.NONE }
             .sortedWith(
-                compareByDescending<CrewAttendance> { it.lateCount + it.absenceCount }
+                compareByDescending<CrewAttendance> { it.penaltyLevel.warningLevel }
+                    .thenByDescending { it.lateCount + it.absenceCount }
                     .thenBy { it.name }
             )
     }
