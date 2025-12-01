@@ -8,4 +8,11 @@ data class CrewAttendance(
     val lateCount get() = entries.count { it.status == AttendanceStatus.LATE }
     val absenceCount get() = entries.count { it.status == AttendanceStatus.ABSENCE }
     val penaltyLevel get() = PenaltyLevel.getLevel(lateCount, absenceCount)
+
+    fun getCount(status: AttendanceStatus): Int =
+        when (status) {
+            AttendanceStatus.PRESENT -> presentCount
+            AttendanceStatus.LATE -> lateCount
+            AttendanceStatus.ABSENCE -> absenceCount
+        }
 }
