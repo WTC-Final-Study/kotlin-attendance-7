@@ -6,11 +6,12 @@ import attendance.domain.model.AttendanceEntry
 import attendance.domain.model.AttendanceStatus
 import attendance.domain.model.CrewAttendance
 import attendance.domain.model.PenaltyLevel
+import java.time.LocalDate
 
 object OutputView {
 
-    fun displayMenu(today: String) {
-        println(OutputMessage.MENU_TITLE)
+    fun displayMenu(today: LocalDate) {
+        println(OutputMessage.MENU_TITLE.format(today.toUiString()))
         println(OutputMessage.MENU)
     }
 
@@ -26,6 +27,7 @@ object OutputView {
         val formattedDate = entry.date.toUiString()
         val formattedTime = entry.time.toUiString()
         println(OutputMessage.ATTENDANCE_RECORD.format(formattedDate, formattedTime, entry.status.label))
+        println()
     }
 
     fun displayEditNamePrompt() {
@@ -96,5 +98,9 @@ object OutputView {
                 )
             )
         }
+    }
+
+    fun displayError(message: String) {
+        println(message)
     }
 }

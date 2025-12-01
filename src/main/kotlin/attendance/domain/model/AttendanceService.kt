@@ -14,7 +14,7 @@ class AttendanceService(
     private val records: AttendanceRecords =
         AttendanceRecords.from(attendanceRepository.getAttendances())
 
-    fun validateAttendableDate(today: LocalDate, date: LocalDate) {
+    fun validateAttendableDate(date: LocalDate) {
         require(isAttendableDate(date)) { ErrorType.NOT_SCHOOL_DAY.format(date) }
     }
 
