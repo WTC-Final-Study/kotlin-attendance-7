@@ -111,13 +111,26 @@ class Controller {
     }
 
     private fun startCheckAttendance() {
+        val name = getCheckAttendanceName()
+        val result = service.getAttendances(name, today)
 
+        OutputView.displayAttendanceRecord(result)
+    }
+
+    private fun getCheckAttendanceName(): String {
+        OutputView.displayCheckNamePrompt()
+        return retryUntilValid {
+            val input = InputView.read()
+            val name = InputParser.parseName(input)
+            service.validateName(name)
+            name
+        }
     }
 
     private fun startCheckPenaltyCrews() {
-
+        val result = service.getPenaltyCrews(today)
+        OutputView.displayPenaltyCrews(result)
     }
-
 
     private inline fun <T> retryUntilValid(block: () -> T): T {
         while (true) {
