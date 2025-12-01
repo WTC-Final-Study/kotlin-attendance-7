@@ -11,8 +11,7 @@ import java.time.YearMonth
 class Controller {
     lateinit var service: AttendanceService
 
-    //private val today = DateTimes.now().toLocalDate()
-    private val today = LocalDate.of(2024, 12, 13)
+    private val today = DateTimes.now().toLocalDate()
 
     fun run() {
         service = AttendanceService()
