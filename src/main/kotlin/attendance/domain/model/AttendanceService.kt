@@ -1,5 +1,6 @@
 package attendance.domain.model
 
+import attendance.common.ErrorType
 import attendance.data.AttendanceRepository
 import attendance.domain.model.schedule.Holiday
 import attendance.domain.model.schedule.WTCSchedule
@@ -14,11 +15,11 @@ class AttendanceService(
         AttendanceRecords.from(attendanceRepository.getAttendances())
 
     fun validateAttendableDate(today: LocalDate, date: LocalDate) {
-        require(isAttendableDate(date)) { "[ERROR] 은 등교일이 아닙니다." }
+        require(isAttendableDate(date)) { ErrorType.NOT_SCHOOL_DAY.format(date) }
     }
 
     fun validateAttendableTime(date: LocalDate, time: LocalTime) {
-        require(WTCSchedule.isOnCampusTime(date, time)) { "" }
+        require(WTCSchedule.isOnCampusTime(date, time)) { ErrorType.NOT_CAMPUS_TIME }
     }
 
     private fun isAttendableDate(date: LocalDate): Boolean {
@@ -28,11 +29,11 @@ class AttendanceService(
 
     fun validateAttendableCrew(name: String, date: LocalDate) {
         validateName(name)
-        require(!records.isAlreadyAttended(name, date)) { "이미 출석함" }
+        require(!records.isAlreadyAttended(name, date)) { ErrorType.ALREADY_ATTENDED }
     }
 
     fun validateName(name: String) {
-        require(records.existsName(name)) { "" }
+        require(records.existsName(name)) { ErrorType.NON_EXISTS_NAME }
     }
 
     fun addAttendance(name: String, date: LocalDate, time: LocalTime): Attendance {
@@ -48,8 +49,8 @@ class AttendanceService(
     }
 
     fun validateEditDate(today: LocalDate, date: LocalDate) {
-        require(!date.isAfter(today))
-        require(isAttendableDate(date))
+        require(!date.isAfter(today)) { ErrorType.CANNOT_EDIT_FUTURE }
+        require(isAttendableDate(date)) { ErrorType.NOT_CAMPUS_TIME }
     }
 
     fun editAttendance(name: String, date: LocalDate, time: LocalTime): AttendanceChange {
@@ -78,7 +79,7 @@ class AttendanceService(
             )
     }
 
-    fun getAttendancesOf(name: String, today: LocalDate): CrewAttendance {
+    fun getAttendances(name: String, today: LocalDate): CrewAttendance {
         val entries = records.getAttendanceEntriesByName(name)
         val filledEntries = fillAttendances(today, entries)
 

@@ -1,5 +1,8 @@
 package attendance.common
 
+import attendance.common.DateMapper.toUiString
+import java.time.LocalDate
+
 enum class ErrorType(val message: String) {
     INVALID_FORMAT("잘못된 형식을 입력하였습니다."),
     NON_EXISTS_NAME("등록되지 않은 닉네임입니다."),
@@ -13,7 +16,8 @@ enum class ErrorType(val message: String) {
         return "[ERROR] $message"
     }
 
-    fun format(vararg args: Any): String {
-        return message.format(*args)
+    fun format(date: LocalDate): String {
+        val formattedDate = date.toUiString()
+        return message.format(formattedDate)
     }
 }
