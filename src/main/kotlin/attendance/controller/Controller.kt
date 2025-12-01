@@ -1,9 +1,9 @@
 package attendance.controller
 
-import attendance.common.ErrorType
 import attendance.domain.model.AttendanceService
 import attendance.view.InputView
 import attendance.view.OutputView
+import camp.nextstep.edu.missionutils.DateTimes
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.YearMonth
@@ -11,13 +11,13 @@ import java.time.YearMonth
 class Controller {
     lateinit var service: AttendanceService
 
-    //private val today = DateTimes.now()
+    //private val today = DateTimes.now().toLocalDate()
     private val today = LocalDate.of(2024, 12, 13)
 
     fun run() {
         service = AttendanceService()
         while (true) {
-            when (val choice = choiceMenu()) {
+            when (choiceMenu()) {
                 Menu.ATTEND -> startAttend()
 
                 Menu.EDIT_ATTENDANCE -> startEdit()
@@ -34,14 +34,12 @@ class Controller {
 
     private fun choiceMenu(): Menu {
         OutputView.displayMenu(today)
-        return retryUntilValid {
-            val input = InputView.read()
-            val menu = InputParser.parseMenuChoice(input)
-            if (menu == Menu.ATTEND) {
-                service.validateAttendableDate(today)
-            }
-            menu
+        val input = InputView.read()
+        val menu = InputParser.parseMenuChoice(input)
+        if (menu == Menu.ATTEND) {
+            service.validateAttendableDate(today)
         }
+        return menu
     }
 
     private fun startAttend() {
@@ -54,22 +52,20 @@ class Controller {
 
     private fun getAttendName(): String {
         OutputView.displayAttendanceNamePrompt()
-        return retryUntilValid {
-            val input = InputView.read()
-            val name = InputParser.parseName(input)
-            service.validateAttendableCrew(name, today)
-            name
-        }
+        val input = InputView.read()
+        val name = InputParser.parseName(input)
+        service.validateAttendableCrew(name, today)
+
+        return name
     }
 
     private fun getAttendTime(): LocalTime {
         OutputView.displayAttendanceTimePrompt()
-        return retryUntilValid {
-            val input = InputView.read()
-            val time = InputParser.parseTime(input)
-            service.validateAttendableTime(today, time)
-            time
-        }
+        val input = InputView.read()
+        val time = InputParser.parseTime(input)
+        service.validateAttendableTime(today, time)
+
+        return time
     }
 
     private fun startEdit() {
@@ -82,32 +78,29 @@ class Controller {
 
     private fun getEditName(): String {
         OutputView.displayEditNamePrompt()
-        return retryUntilValid {
-            val input = InputView.read()
-            val name = InputParser.parseName(input)
-            service.validateName(name)
-            name
-        }
+        val input = InputView.read()
+        val name = InputParser.parseName(input)
+        service.validateName(name)
+
+        return name
     }
 
     private fun getEditDate(): LocalDate {
         OutputView.displayEditDatePrompt()
-        return retryUntilValid {
-            val input = InputView.read()
-            val date = InputParser.parseDate(YearMonth.from(today), input)
-            service.validateEditDate(today, date)
-            date
-        }
+        val input = InputView.read()
+        val date = InputParser.parseDate(YearMonth.from(today), input)
+        service.validateEditDate(today, date)
+
+        return date
     }
 
     private fun getEditTime(date: LocalDate): LocalTime {
         OutputView.displayEditTimePrompt()
-        return retryUntilValid {
-            val input = InputView.read()
-            val time = InputParser.parseTime(input)
-            service.validateAttendableTime(date, time)
-            time
-        }
+        val input = InputView.read()
+        val time = InputParser.parseTime(input)
+        service.validateAttendableTime(date, time)
+
+        return time
     }
 
     private fun startCheckAttendance() {
@@ -119,26 +112,15 @@ class Controller {
 
     private fun getCheckAttendanceName(): String {
         OutputView.displayCheckNamePrompt()
-        return retryUntilValid {
-            val input = InputView.read()
-            val name = InputParser.parseName(input)
-            service.validateName(name)
-            name
-        }
+        val input = InputView.read()
+        val name = InputParser.parseName(input)
+        service.validateName(name)
+
+        return name
     }
 
     private fun startCheckPenaltyCrews() {
         val result = service.getPenaltyCrews(today)
         OutputView.displayPenaltyCrews(result)
-    }
-
-    private inline fun <T> retryUntilValid(block: () -> T): T {
-        while (true) {
-            try {
-                return block()
-            } catch (e: IllegalArgumentException) {
-                OutputView.displayError(e.message ?: ErrorType.UNKNOWN.message)
-            }
-        }
     }
 }
