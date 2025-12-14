@@ -15,7 +15,7 @@ class Validator(
 
     fun isAttendableCrew(name: String, date: LocalDate) {
         validateName(name)
-        require(!attendanceBook.alreadyAttend(name, date)) { ErrorType.ALREADY_ATTEND }
+        require(!attendanceBook.alreadyAttend(name, date)) { ErrorType.ALREADY_ATTEND.format(date) }
     }
 
     fun isAttendableTime(date: LocalDate, time: LocalTime) {
