@@ -4,13 +4,16 @@ import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.LocalTime
 
-enum class EduTime(val dayOfWeek: DayOfWeek, val timeSlot: TimeSlot) {
-
+enum class CampusSchedule(val dayOfWeek: DayOfWeek, val eduTime: TimeSlot, val campusTime: TimeSlot) {
     Mon(
         DayOfWeek.MONDAY,
         TimeSlot(
             start = LocalTime.of(13, 0),
             end = LocalTime.of(18, 0)
+        ),
+        TimeSlot(
+            start = LocalTime.of(8, 0),
+            end = LocalTime.of(23, 0)
         )
     ),
     TUE(
@@ -18,6 +21,10 @@ enum class EduTime(val dayOfWeek: DayOfWeek, val timeSlot: TimeSlot) {
         TimeSlot(
             start = LocalTime.of(10, 0),
             end = LocalTime.of(18, 0)
+        ),
+        TimeSlot(
+            start = LocalTime.of(8, 0),
+            end = LocalTime.of(23, 0)
         )
     ),
     WED(
@@ -25,6 +32,10 @@ enum class EduTime(val dayOfWeek: DayOfWeek, val timeSlot: TimeSlot) {
         TimeSlot(
             start = LocalTime.of(10, 0),
             end = LocalTime.of(18, 0)
+        ),
+        TimeSlot(
+            start = LocalTime.of(8, 0),
+            end = LocalTime.of(23, 0)
         )
     ),
     THUR(
@@ -32,6 +43,10 @@ enum class EduTime(val dayOfWeek: DayOfWeek, val timeSlot: TimeSlot) {
         TimeSlot(
             start = LocalTime.of(10, 0),
             end = LocalTime.of(18, 0)
+        ),
+        TimeSlot(
+            start = LocalTime.of(8, 0),
+            end = LocalTime.of(23, 0)
         )
     ),
     FRI(
@@ -39,6 +54,10 @@ enum class EduTime(val dayOfWeek: DayOfWeek, val timeSlot: TimeSlot) {
         TimeSlot(
             start = LocalTime.of(10, 0),
             end = LocalTime.of(18, 0)
+        ),
+        TimeSlot(
+            start = LocalTime.of(8, 0),
+            end = LocalTime.of(23, 0)
         )
     );
 
@@ -47,7 +66,18 @@ enum class EduTime(val dayOfWeek: DayOfWeek, val timeSlot: TimeSlot) {
             time ?: return Int.MAX_VALUE
             val target = entries.firstOrNull { it.dayOfWeek == date.dayOfWeek } ?: return Int.MAX_VALUE
 
-            return target.timeSlot.getDiffFromStart(time)
+            return target.eduTime.getDiffFromStart(time)
+        }
+
+        fun isAttendableDate(date: LocalDate): Boolean {
+            entries.firstOrNull { it.dayOfWeek == date.dayOfWeek } ?: return false
+            return !Holiday.isHoliday(date)
+        }
+
+        fun isAttendableTime(date: LocalDate, time: LocalTime): Boolean {
+            val target = entries.firstOrNull { it.dayOfWeek == date.dayOfWeek } ?: return false
+
+            return target.campusTime.isInRange(time)
         }
     }
 }

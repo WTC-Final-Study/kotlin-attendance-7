@@ -11,4 +11,8 @@ data class TimeSlot(
         val duration = Duration.between(start, time)
         return duration.toMinutes().toInt()
     }
+
+    fun isInRange(time: LocalTime): Boolean {
+        return !time.isBefore(start) && !time.isAfter(end)
+    }
 }
