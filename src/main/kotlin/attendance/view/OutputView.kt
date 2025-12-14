@@ -82,25 +82,25 @@ object OutputView {
                 val day = date.format(formatter) + " " + printDayOfWeek(date.dayOfWeek.value)
                 val time = attendance[date]
                 var state = "(출석)"
-                if(time == null){
+                if (time == null) {
                     println("$day $empty (결석)")
                     noShow++
-                }else {
-                    if(date.dayOfWeek.value == 1) {
-                        if(time.isAfter(LocalTime.parse("13:00").plusMinutes(30))) {
+                } else {
+                    if (date.dayOfWeek.value == 1) {
+                        if (time.isAfter(LocalTime.parse("13:00").plusMinutes(30))) {
                             state = "(결석)"
                             noShow++
-                        } else if(time.isAfter(LocalTime.parse("13:00").plusMinutes(5))) {
+                        } else if (time.isAfter(LocalTime.parse("13:00").plusMinutes(5))) {
                             state = "(지각)"
                             late++
                         } else {
                             check++
                         }
                     } else {
-                        if(time.isAfter(LocalTime.parse("10:00").plusMinutes(30))) {
+                        if (time.isAfter(LocalTime.parse("10:00").plusMinutes(30))) {
                             state = "(결석)"
                             noShow++
-                        } else if(time.isAfter(LocalTime.parse("10:00").plusMinutes(5))) {
+                        } else if (time.isAfter(LocalTime.parse("10:00").plusMinutes(5))) {
                             state = "(지각)"
                             late++
                         } else {
@@ -121,7 +121,7 @@ object OutputView {
         println("지각 : ${late}회")
         println("결석 : ${noShow}회")
         println("")
-        when{
+        when {
             noShow > 5 -> println(OutputMessage.WEEDING.toString())
             noShow >= 3 -> println(OutputMessage.INTERVIEW.toString())
             noShow >= 2 -> println(OutputMessage.WARNING.toString())
@@ -156,11 +156,11 @@ object OutputView {
             val noShow = map[entry.key]!!.first
             val late = map[entry.key]!!.second
             var state = ""
-            val count = noShow + (late/3)
+            val count = noShow + (late / 3)
 
-            if(count>5) state = "(제적)"
-            else if(count >= 3) state = "(면담)"
-            else if(count >= 2) state = "(경고)"
+            if (count > 5) state = "(제적)"
+            else if (count >= 3) state = "(면담)"
+            else if (count >= 2) state = "(경고)"
             println("- ${entry.key}: 결석 ${noShow}회, 지각 ${late}회 $state")
         }
     }

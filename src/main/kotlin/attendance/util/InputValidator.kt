@@ -45,20 +45,20 @@ object InputValidator {
         require(LocalDate.now().dayOfMonth >= dayNumber) { ErrorMessage.DAY_IS_FUTURE.toString() }
 
         // 요일 검증
-        val date = LocalDate.of(2024,12,dayNumber)
+        val date = LocalDate.of(2024, 12, dayNumber)
         val formatter = DateTimeFormatter.ofPattern("MM월 d일")
         val dateFormat = date.format(formatter)
         val dayOfWeek =
-        when(date.dayOfWeek.value) {
-            1 -> "월"
-            2 -> "화"
-            3 -> "수"
-            4 -> "목"
-            5 -> "금"
-            6 -> "토"
-            7 -> "일"
-            else -> " "
-        }
+            when (date.dayOfWeek.value) {
+                1 -> "월"
+                2 -> "화"
+                3 -> "수"
+                4 -> "목"
+                5 -> "금"
+                6 -> "토"
+                7 -> "일"
+                else -> " "
+            }
         require(date.dayOfWeek.value <= 5) { ErrorMessage.DAY_IS_HOLIDAY.printDate("$dateFormat $dayOfWeek") }
     }
 
@@ -67,9 +67,9 @@ object InputValidator {
         val formatter = DateTimeFormatter.ofPattern("HH:mm")
         val start = LocalTime.parse("08:00")
         val end = LocalTime.parse("23:00")
-        try{
+        try {
             val dateTime = LocalTime.parse(time, formatter)
-            require(dateTime.isAfter(start) && dateTime.isBefore(end)) { ErrorMessage.CLOSE_TIME.toString()}
+            require(dateTime.isAfter(start) && dateTime.isBefore(end)) { ErrorMessage.CLOSE_TIME.toString() }
         } catch (e: DateTimeParseException) {
             throw IllegalArgumentException(ErrorMessage.INVALID_FORMAT.toString())
         }

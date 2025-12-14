@@ -90,7 +90,7 @@ class Attendances {
             for (i in 1..today) {
                 val localDate = LocalDate.of(2024, 12, i)
                 if (localDate.dayOfWeek.value > 5) continue
-                if(!tmpList.contains(i)) noShow++
+                if (!tmpList.contains(i)) noShow++
             }
             list.forEach { (date, time) ->
                 if (date.dayOfWeek.value == 1) {

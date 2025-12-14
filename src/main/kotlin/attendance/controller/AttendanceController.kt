@@ -9,12 +9,12 @@ class AttendanceController {
     fun run() {
         val attendances = Attendances()
         var function = ""
-        while(true) {
+        while (true) {
             OutputView.printGreet()
             OutputView.printFunctions()
             function = InputView.inputFunctionNumber()
             InputValidator.validateInputFunction(function)
-            if(function == "Q") break
+            if (function == "Q") break
             when (function.toInt()) {
                 1 -> {
                     val nickname = InputView.inputNickname()
@@ -25,6 +25,7 @@ class AttendanceController {
                     attendances.addAttendance(nickname, time)
                     OutputView.printCheckAttendance(time)
                 }
+
                 2 -> {
                     val nickname = InputView.inputModifyNickname()
                     InputValidator.validateNickname(nickname, attendances)
@@ -33,18 +34,20 @@ class AttendanceController {
                     val time = InputView.inputModifyTime()
                     InputValidator.validateModifyTime(time)
                     val record = attendances.modifyAttendance(nickname, day, time)
-                    if(record != null){
+                    if (record != null) {
                         OutputView.printModifyAttendance(record, time)
-                    }else{
+                    } else {
                         println("null")
                     }
                 }
+
                 3 -> {
                     val nickname = InputView.inputNickname()
                     InputValidator.validateNickname(nickname, attendances)
                     val attendances = attendances.getAttendance(nickname)
                     OutputView.printAttendance(attendances)
                 }
+
                 4 -> {
                     val result = attendances.calculateWarning()
                     OutputView.printWarningList(result)
