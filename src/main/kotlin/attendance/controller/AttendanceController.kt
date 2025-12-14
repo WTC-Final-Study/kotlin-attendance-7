@@ -25,6 +25,10 @@ class AttendanceController {
                     attendances.addAttendance(nickname, time)
                     OutputView.printCheckAttendance(time)
                 }
+                2 -> {
+                    val nickname = InputView.inputModifyNickname()
+                    InputValidator.validateNickname(nickname, attendances)
+                }
             }
         }
     }

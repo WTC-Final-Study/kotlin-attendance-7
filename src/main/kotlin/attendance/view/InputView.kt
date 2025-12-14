@@ -17,4 +17,9 @@ object InputView {
         println(InputMessage.INPUT_TIME.toString())
         return Console.readLine()
     }
+
+    fun inputModifyNickname(): String {
+        println(InputMessage.INPUT_MODIFY_NICKNAME.toString())
+        return Console.readLine()
+    }
 }
