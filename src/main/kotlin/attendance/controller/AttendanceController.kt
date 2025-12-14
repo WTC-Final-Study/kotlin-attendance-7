@@ -7,10 +7,16 @@ import attendance.view.OutputView
 
 class AttendanceController {
     fun run() {
+        // csv 파일 정보
+        val attendanceData = Attendances()
         OutputView.printGreet()
         OutputView.printFunctions()
         val function = InputView.inputFunctionNumber()
         InputValidator.validateInputFunction(function)
-        val attendanceData = Attendances()
+        when (function.toInt()) {
+            1 -> {
+                val nickname = InputView.inputNickname()
+            }
+        }
     }
 }
