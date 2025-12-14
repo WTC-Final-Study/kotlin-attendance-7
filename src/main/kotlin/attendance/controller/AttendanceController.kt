@@ -1,5 +1,6 @@
 package attendance.controller
 
+import attendance.model.Attendances
 import attendance.util.InputValidator
 import attendance.view.InputView
 import attendance.view.OutputView
@@ -10,5 +11,6 @@ class AttendanceController {
         OutputView.printFunctions()
         val function = InputView.inputFunctionNumber()
         InputValidator.validateInputFunction(function)
+        val attendanceData = Attendances()
     }
 }
