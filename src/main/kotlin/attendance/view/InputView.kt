@@ -1,6 +1,6 @@
 package attendance.view
 
-import attendance.constant.OutputMessage
+import attendance.constant.InputMessage
 import camp.nextstep.edu.missionutils.Console
 
 object InputView {
@@ -9,7 +9,12 @@ object InputView {
     }
 
     fun inputNickname(): String {
-        println(OutputMessage.INPUT_NICKNAME.toString())
+        println(InputMessage.INPUT_NICKNAME.toString())
+        return Console.readLine()
+    }
+
+    fun inputTime(): String {
+        println(InputMessage.INPUT_TIME.toString())
         return Console.readLine()
     }
 }
