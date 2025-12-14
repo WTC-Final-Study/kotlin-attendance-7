@@ -30,6 +30,8 @@ class AttendanceController {
                     InputValidator.validateNickname(nickname, attendances)
                     val day = InputView.inputModifyDay()
                     InputValidator.validateModifyDay(day)
+                    val time = InputView.inputModifyTime()
+                    InputValidator.validateModifyTime(time)
                 }
             }
         }

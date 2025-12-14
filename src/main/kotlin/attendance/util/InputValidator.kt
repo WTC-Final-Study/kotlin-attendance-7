@@ -59,8 +59,16 @@ object InputValidator {
             7 -> "일"
             else -> " "
         }
-
         require(date.dayOfMonth <= 5) { ErrorMessage.DAY_IS_HOLIDAY.printDate("$dateFormat $dayOfWeek") }
+    }
 
+    fun validateModifyTime(time: String) {
+        println(time)
+        val formatter = DateTimeFormatter.ofPattern("HH:mm")
+        try{
+            val dateTime = LocalTime.parse(time, formatter)
+        } catch (e: DateTimeParseException) {
+            throw IllegalArgumentException(ErrorMessage.INVALID_FORMAT.toString())
+        }
     }
 }

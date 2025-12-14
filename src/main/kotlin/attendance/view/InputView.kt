@@ -27,4 +27,9 @@ object InputView {
         println(InputMessage.INPUT_MODIFY_DAY.toString())
         return Console.readLine()
     }
+
+    fun inputModifyTime(): String {
+        println(InputMessage.INPUT_MODIFY_TIME.toString())
+        return Console.readLine()
+    }
 }
