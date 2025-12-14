@@ -32,6 +32,12 @@ class AttendanceController {
                     InputValidator.validateModifyDay(day)
                     val time = InputView.inputModifyTime()
                     InputValidator.validateModifyTime(time)
+                    val record = attendances.modifyAttendance(nickname, day, time)
+                    if(record != null){
+                        OutputView.printModifyAttendance(record, time)
+                    }else{
+                        println("null")
+                    }
                 }
             }
         }

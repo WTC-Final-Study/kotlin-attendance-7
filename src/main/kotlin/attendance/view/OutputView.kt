@@ -3,6 +3,7 @@ package attendance.view
 import camp.nextstep.edu.missionutils.DateTimes
 import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
 object OutputView {
@@ -24,6 +25,27 @@ object OutputView {
         val dayOfWeek = todayDayOfWeek()
 
         println("$date ${dayOfWeek}요일 $time (출석)")
+    }
+
+    fun printModifyAttendance(first: Pair<LocalDate, LocalTime>, time: String) {
+        val dayFormatter = DateTimeFormatter.ofPattern("MM월 dd일")
+        val date = first.first.format(dayFormatter)
+        val dayOfWeek = printDayOfWeek(first.first.dayOfWeek.value)
+
+        println("$date $dayOfWeek ${first.second} -> $time 수정 완료!")
+    }
+
+    fun printDayOfWeek(dayOfWeek: Int): String {
+        when (dayOfWeek) {
+            1 -> return "월요일"
+            2 -> return "화요일"
+            3 -> return "수요일"
+            4 -> return "목요일"
+            5 -> return "금요일"
+            6 -> return "토요일"
+            7 -> return "일요일"
+            else -> return ""
+        }
     }
 
     private fun todayDate(): String {

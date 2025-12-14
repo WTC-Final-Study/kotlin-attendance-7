@@ -1,5 +1,6 @@
 package attendance.model
 
+import attendance.constant.ErrorMessage
 import camp.nextstep.edu.missionutils.DateTimes
 import java.io.File
 import java.time.LocalDate
@@ -41,5 +42,37 @@ class Attendances {
         val parseTime = LocalTime.parse(time, DateTimeFormatter.ofPattern("HH:mm"))
 
         list.add(Pair(localDate, parseTime))
+    }
+
+    fun getAttendanceTime(name: String, date: LocalDate): LocalTime? {
+        val userInfo = attendanceList[name]
+        userInfo?.let { data ->
+            data.forEach { timeData ->
+                if(timeData.first.equals(date)){
+                    return timeData.second
+                }
+            }
+        }
+        return null
+    }
+
+    fun modifyAttendance(name: String, day: String, time: String): Pair<LocalDate, LocalTime>? {
+        val date = LocalDate.of(2024,12,day.toInt())
+        val userInfo = attendanceList[name]
+        val dayFormatter = DateTimeFormatter.ofPattern("YYYY-MM-dd")
+        val dateFormatLocal = LocalDate.parse(date.format(dayFormatter))
+
+        userInfo?.let { data ->
+            data.forEach { timeData ->
+                if(timeData.first.equals(dateFormatLocal)){
+                    val pair = timeData
+                    data.remove(timeData)
+                    val newPair = Pair(dateFormatLocal, LocalTime.parse(time))
+                    data.add(newPair)
+                    return pair
+                }
+            }
+        }
+        return null
     }
 }
