@@ -9,7 +9,7 @@ import java.time.LocalTime
 class Validator(
     private val attendanceBook: AttendanceBook
 ) {
-    fun isAvailableDateForAttend(date: LocalDate) {
+    fun isAttendableDate(date: LocalDate) {
         require(CampusSchedule.isAttendableDate(date)) { ErrorType.NOT_ATTENDABLE_DATE }
     }
 
@@ -24,5 +24,10 @@ class Validator(
 
     fun validateName(name: String) {
         require(attendanceBook.existCrew(name)) { ErrorType.NOT_EXIST_NAME }
+    }
+
+    fun isEditableDate(now: LocalDate, date: LocalDate) {
+        require(!date.isAfter(now)) { ErrorType.CANNOT_EDIT_FUTURE }
+        isAttendableDate(date)
     }
 }
