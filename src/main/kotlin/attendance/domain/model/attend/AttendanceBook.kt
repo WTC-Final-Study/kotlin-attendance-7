@@ -29,7 +29,7 @@ class AttendanceBook() {
         records.add(record)
     }
 
-    //출석 수정
+    //2. 출석 수정
     fun editAttendance(name: String, date: LocalDate, time: LocalTime) {
         val targetIdx = records.indexOfFirst { it.name == name && it.date.isEqual(date) }
         if (targetIdx < 0) {
@@ -38,5 +38,10 @@ class AttendanceBook() {
         }
 
         records[targetIdx] = Record(name, date, time)
+    }
+
+    //3. 크루별 출석 기록 확인
+    fun getCrewRecords(name: String): List<Record> {
+        return records.filter { it.name == name }
     }
 }
