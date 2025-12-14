@@ -36,4 +36,10 @@ object InputValidator {
             throw IllegalArgumentException(ErrorMessage.INVALID_FORMAT.toString())
         }
     }
+
+    fun validateModifyDay(day: String) {
+        val dayNumber = day.toIntOrNull()
+        require(dayNumber != null) { ErrorMessage.INVALID_FORMAT.toString() }
+        require(LocalDate.now().dayOfMonth >= dayNumber) { ErrorMessage.DAY_IS_FUTURE.toString() }
+    }
 }
