@@ -9,18 +9,22 @@ class AttendanceController {
     fun run() {
         // csv 파일 정보
         val attendances = Attendances()
-        OutputView.printGreet()
-        OutputView.printFunctions()
-        val function = InputView.inputFunctionNumber()
-        InputValidator.validateInputFunction(function)
-        when (function.toInt()) {
-            1 -> {
-                val nickname = InputView.inputNickname()
-                InputValidator.validateNickname(nickname, attendances)
-                val time = InputView.inputTime()
-                InputValidator.validateTime(nickname, time, attendances)
-                attendances.addAttendance(nickname, time)
-                OutputView.printCheckAttendance(time)
+        var function = ""
+        while(true) {
+            OutputView.printGreet()
+            OutputView.printFunctions()
+            function = InputView.inputFunctionNumber()
+            InputValidator.validateInputFunction(function)
+            if(function == "Q") break
+            when (function.toInt()) {
+                1 -> {
+                    val nickname = InputView.inputNickname()
+                    InputValidator.validateNickname(nickname, attendances)
+                    val time = InputView.inputTime()
+                    InputValidator.validateTime(nickname, attendances)
+                    attendances.addAttendance(nickname, time)
+                    OutputView.printCheckAttendance(time)
+                }
             }
         }
     }

@@ -21,9 +21,9 @@ object InputValidator {
         require(list.containsKey(nickname)) { ErrorMessage.INVALID_NICKNAME.toString() }
     }
 
-    fun validateTime(nickname: String, time: String, attendances: Attendances) {
+    fun validateTime(nickname: String, attendances: Attendances) {
         try {
-            val formatter = DateTimeFormatter.ofPattern("YYYY-MM-dd")
+            val formatter = DateTimeFormatter.ofPattern("2024-MM-dd")
             val localTime = DateTimes.now().format(formatter)
 
             val userInfo = attendances.attendanceList[nickname]
@@ -32,7 +32,6 @@ object InputValidator {
                     require(timeData.first.toString() != localTime) { ErrorMessage.ALREADY_ATTENDANCE.toString() }
                 }
             }
-            val parseTime = LocalTime.parse(time, DateTimeFormatter.ofPattern("HH:mm"))
         } catch (e: DateTimeParseException) {
             throw IllegalArgumentException(ErrorMessage.INVALID_FORMAT.toString())
         }
