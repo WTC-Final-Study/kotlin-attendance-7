@@ -21,4 +21,8 @@ object DateMapper {
     fun LocalDate.toUiString(): String {
         return this.format(dateUiFormatter)
     }
+
+    fun LocalTime?.toUiString(): String {
+        return this?.format(timeFormatter) ?: "--:--"
+    }
 }
