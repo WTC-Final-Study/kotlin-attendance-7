@@ -1,5 +1,6 @@
 package attendance.view
 
+import camp.nextstep.edu.missionutils.DateTimes
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
@@ -18,12 +19,8 @@ object OutputView {
     }
 
     private fun todayDate(): String {
-        val current = LocalDateTime.now()
-
         val formatter = DateTimeFormatter.ofPattern("MM월 dd일")
-        val formatted = current.format(formatter)
-
-        return formatted
+        return DateTimes.now().format(formatter)
     }
 
     private fun todayDayOfWeek(): String {
