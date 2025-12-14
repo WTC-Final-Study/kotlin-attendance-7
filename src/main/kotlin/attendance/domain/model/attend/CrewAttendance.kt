@@ -1,4 +1,7 @@
-package attendance.domain.model
+package attendance.domain.model.attend
+
+import attendance.domain.model.rules.Status
+import attendance.domain.model.rules.WarningStatus
 
 data class CrewAttendance(
     val name: String,
@@ -13,5 +16,5 @@ data class CrewAttendance(
         get() = records.count { it.status == Status.ABSENCE }
 
     val warningStatus
-        get() = WarningStatus.getWarningStatus(lateCount, absenceCount)
+        get() = WarningStatus.Companion.getWarningStatus(lateCount, absenceCount)
 }

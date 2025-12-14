@@ -1,4 +1,4 @@
-package attendance.domain.model
+package attendance.domain.model.rules
 
 enum class WarningStatus(val label: String, val threshold: Int) {
     NONE("없음", 0),

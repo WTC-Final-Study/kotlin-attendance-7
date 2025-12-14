@@ -1,4 +1,4 @@
-package attendance.domain.model
+package attendance.domain.model.rules
 
 import java.time.DayOfWeek
 import java.time.LocalDate

@@ -2,7 +2,7 @@ package attendance.data
 
 import attendance.common.DateMapper.toLocalDate
 import attendance.common.DateMapper.toLocalTime
-import attendance.domain.model.Record
+import attendance.domain.model.attend.Record
 
 object FileReader {
     private const val PATH = "/attendances.csv"

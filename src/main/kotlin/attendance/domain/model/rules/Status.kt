@@ -1,4 +1,4 @@
-package attendance.domain.model
+package attendance.domain.model.rules
 
 enum class Status(val label: String, val time: Int) {
     ATTEND("출석", 0),
