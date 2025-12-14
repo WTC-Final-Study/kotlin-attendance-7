@@ -25,8 +25,8 @@ class AttendService(
 
         return EditResult(
             date = date,
-            before = before,
-            after = time
+            before = AttendUnit(date, before),
+            after = AttendUnit(date, time)
         )
     }
 

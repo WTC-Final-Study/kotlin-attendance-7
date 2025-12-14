@@ -5,6 +5,6 @@ import java.time.LocalTime
 
 data class EditResult(
     val date: LocalDate,
-    val before: LocalTime?,
-    val after: LocalTime
+    val before: AttendUnit,
+    val after: AttendUnit
 )
