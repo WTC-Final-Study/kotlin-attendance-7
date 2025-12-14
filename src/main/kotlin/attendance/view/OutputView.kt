@@ -31,8 +31,45 @@ object OutputView {
         val dayFormatter = DateTimeFormatter.ofPattern("MM월 dd일")
         val date = first.first.format(dayFormatter)
         val dayOfWeek = printDayOfWeek(first.first.dayOfWeek.value)
+        val parseTime = LocalTime.parse(time, DateTimeFormatter.ofPattern("HH:mm"))
 
-        println("$date $dayOfWeek ${first.second} -> $time 수정 완료!")
+        var firstState  = "(출석)"
+        var secondState = "(출석)"
+        // 월요일 지각 체크
+        if(first.first.dayOfWeek.value == 1) {
+            if(first.second.isAfter(LocalTime.parse("13:00").plusMinutes(30))) {
+                firstState = "(결석)"
+            }
+            else if(first.second.isAfter(LocalTime.parse("13:00").plusMinutes(5))) {
+                firstState = "(지각)"
+            }
+
+            if(parseTime.isAfter(LocalTime.parse("13:00").plusMinutes(30))) {
+                secondState = "(결석)"
+            }
+            else if(parseTime.isAfter(LocalTime.parse("13:00").plusMinutes(5))) {
+                secondState = "(지각)"
+            }
+
+        }
+        else {
+            if(first.second.isAfter(LocalTime.parse("10:00").plusMinutes(30))) {
+                firstState = "(결석)"
+            }
+            else if(first.second.isAfter(LocalTime.parse("10:00").plusMinutes(5))) {
+                firstState = "(지각)"
+            }
+
+            if(parseTime.isAfter(LocalTime.parse("10:00").plusMinutes(30))) {
+                secondState = "(결석)"
+            }
+            else if(parseTime.isAfter(LocalTime.parse("10:00").plusMinutes(5))) {
+                secondState = "(지각)"
+            }
+        }
+
+
+        println("$date $dayOfWeek ${first.second} $firstState -> $time ${secondState} 수정 완료!")
     }
 
     fun printDayOfWeek(dayOfWeek: Int): String {
