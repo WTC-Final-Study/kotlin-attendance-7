@@ -40,6 +40,7 @@ object InputValidator {
     fun validateModifyDay(day: String) {
         val dayNumber = day.toIntOrNull()
         require(dayNumber != null) { ErrorMessage.INVALID_FORMAT.toString() }
+        require(dayNumber in 1..31) { ErrorMessage.INVALID_FORMAT.toString() }
         require(LocalDate.now().dayOfMonth >= dayNumber) { ErrorMessage.DAY_IS_FUTURE.toString() }
     }
 }
