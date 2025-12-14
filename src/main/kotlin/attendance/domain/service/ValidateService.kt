@@ -6,7 +6,7 @@ import attendance.domain.model.rules.CampusSchedule
 import java.time.LocalDate
 import java.time.LocalTime
 
-class Validator(
+class ValidateService(
     private val attendanceBook: AttendanceBook
 ) {
     fun isAttendableDate(date: LocalDate) {

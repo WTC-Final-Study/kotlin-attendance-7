@@ -9,7 +9,7 @@ import attendance.domain.model.rules.Status
 import attendance.domain.model.rules.WarningStatus
 import java.time.LocalDate
 
-class OutputView {
+object OutputView {
 
     fun displayMenu(today: LocalDate) {
         println(OutputMessage.CHOICE_TITLE.format(today.toUiString()))

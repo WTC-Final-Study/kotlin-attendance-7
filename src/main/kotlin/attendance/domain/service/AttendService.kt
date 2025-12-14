@@ -12,8 +12,6 @@ import java.time.LocalTime
 class AttendService(
     private val attendanceBook: AttendanceBook
 ) {
-    private val startDate = LocalDate.of(2024, 12, 1)
-
     fun addAttendance(name: String, date: LocalDate, time: LocalTime): AttendUnit {
         attendanceBook.addAttendance(name, date, time)
         return AttendUnit(date, time)
@@ -30,8 +28,8 @@ class AttendService(
         )
     }
 
-    fun checkCrewRecord(name: String, now: LocalDate): CrewAttendance {
-        val units = attendanceBook.getCrewAttendUnits(name, startDate, now)
+    fun checkCrewRecord(name: String, from: LocalDate, now: LocalDate): CrewAttendance {
+        val units = attendanceBook.getCrewAttendUnits(name, from, now)
 
         return CrewAttendance(
             name, units
