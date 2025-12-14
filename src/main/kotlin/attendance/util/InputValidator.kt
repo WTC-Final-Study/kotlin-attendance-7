@@ -65,8 +65,11 @@ object InputValidator {
     fun validateModifyTime(time: String) {
         println(time)
         val formatter = DateTimeFormatter.ofPattern("HH:mm")
+        val start = LocalTime.parse("08:00")
+        val end = LocalTime.parse("23:00")
         try{
             val dateTime = LocalTime.parse(time, formatter)
+            require(dateTime.isAfter(start) && dateTime.isBefore(end)) { ErrorMessage.CLOSE_TIME.toString()}
         } catch (e: DateTimeParseException) {
             throw IllegalArgumentException(ErrorMessage.INVALID_FORMAT.toString())
         }

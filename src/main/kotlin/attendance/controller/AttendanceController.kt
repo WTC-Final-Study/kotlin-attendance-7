@@ -7,7 +7,6 @@ import attendance.view.OutputView
 
 class AttendanceController {
     fun run() {
-        // csv 파일 정보
         val attendances = Attendances()
         var function = ""
         while(true) {
@@ -22,6 +21,7 @@ class AttendanceController {
                     InputValidator.validateNickname(nickname, attendances)
                     val time = InputView.inputTime()
                     InputValidator.validateTime(nickname, attendances)
+                    InputValidator.validateModifyTime(time)
                     attendances.addAttendance(nickname, time)
                     OutputView.printCheckAttendance(time)
                 }
@@ -44,6 +44,10 @@ class AttendanceController {
                     InputValidator.validateNickname(nickname, attendances)
                     val attendances = attendances.getAttendance(nickname)
                     OutputView.printAttendance(attendances)
+                }
+                4 -> {
+                    val result = attendances.calculateWarning()
+                    OutputView.printWarningList(result)
                 }
             }
         }

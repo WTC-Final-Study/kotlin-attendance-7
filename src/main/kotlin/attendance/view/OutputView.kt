@@ -141,6 +141,30 @@ object OutputView {
         }
     }
 
+    fun printWarningList(map: Map<String, Pair<Int, Int>>) {
+        println(OutputMessage.WARNING_LIST_TITLE.toString())
+        val sorted = mutableMapOf<String, Int>()
+        map.forEach { key, value ->
+            val total = value.first + value.second
+            sorted[key] = total
+        }
+
+        val sortedMap = sorted.entries
+            .sortedByDescending { it.value }
+
+        sortedMap.forEach { entry ->
+            val noShow = map[entry.key]!!.first
+            val late = map[entry.key]!!.second
+            var state = ""
+            val count = noShow + (late/3)
+
+            if(count>5) state = "(제적)"
+            else if(count >= 3) state = "(면담)"
+            else if(count >= 2) state = "(경고)"
+            println("- ${entry.key}: 결석 ${noShow}회, 지각 ${late}회 $state")
+        }
+    }
+
     private fun todayDate(): String {
         val formatter = DateTimeFormatter.ofPattern("MM월 dd일")
         return DateTimes.now().format(formatter)
