@@ -1,7 +1,10 @@
 package attendance.controller
 
 import attendance.common.contants.ErrorType
+import java.time.LocalDate
 import java.time.LocalTime
+import java.time.YearMonth
+import java.time.temporal.TemporalAdjusters
 
 object InputParser {
 
@@ -29,6 +32,16 @@ object InputParser {
         require(h in 0..23 && m in 0..59) { ErrorType.INVALID_FORMAT }
 
         return LocalTime.of(h, m)
+    }
+
+    fun parseDate(today: LocalDate, input: String): LocalDate {
+        require(input.isNotBlank()) { ErrorType.INVALID_FORMAT }
+        val date = requireNotNull(input.toIntOrNull()) { ErrorType.INVALID_FORMAT }
+
+        val lastDay = today.with(TemporalAdjusters.lastDayOfMonth()).dayOfMonth
+        require(date in 1..lastDay) { ErrorType.INVALID_FORMAT }
+
+        return today.withDayOfMonth(date)
     }
 
 }

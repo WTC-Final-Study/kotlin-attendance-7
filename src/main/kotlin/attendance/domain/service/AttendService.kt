@@ -28,7 +28,8 @@ class AttendService(
         )
     }
 
-    fun checkCrewRecord(name: String, from: LocalDate, now: LocalDate): CrewAttendance {
+    fun checkCrewRecord(name: String, now: LocalDate): CrewAttendance {
+        val from = now.withDayOfMonth(1)
         val units = attendanceBook.getCrewAttendUnits(name, from, now)
 
         return CrewAttendance(

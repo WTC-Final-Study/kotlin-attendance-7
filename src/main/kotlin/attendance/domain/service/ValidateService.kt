@@ -10,7 +10,7 @@ class ValidateService(
     private val attendanceBook: AttendanceBook
 ) {
     fun isAttendableDate(date: LocalDate) {
-        require(CampusSchedule.isAttendableDate(date)) { ErrorType.NOT_ATTENDABLE_DATE }
+        require(CampusSchedule.isAttendableDate(date)) { ErrorType.NOT_ATTENDABLE_DATE.format(date) }
     }
 
     fun isAttendableCrew(name: String, date: LocalDate) {
