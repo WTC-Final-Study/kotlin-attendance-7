@@ -1,9 +1,11 @@
 package attendance.model
 
+import camp.nextstep.edu.missionutils.DateTimes
 import java.io.File
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
+import java.time.temporal.TemporalQueries.localDate
 
 class Attendances {
     val attendanceList = mutableMapOf<String, MutableList<Pair<LocalDate, LocalTime>>>()
@@ -28,5 +30,16 @@ class Attendances {
             }
             lineCount++
         }
+    }
+
+    fun addAttendance(name: String, time: String) {
+        val list = attendanceList.getOrDefault(name, mutableListOf())
+
+        val formatter = DateTimeFormatter.ofPattern("YYYY-MM-dd")
+
+        val localDate = LocalDate.parse(DateTimes.now().format(formatter))
+        val parseTime = LocalTime.parse(time, DateTimeFormatter.ofPattern("HH:mm"))
+
+        list.add(Pair(localDate, parseTime))
     }
 }
