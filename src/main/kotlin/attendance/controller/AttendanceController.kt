@@ -20,6 +20,7 @@ class AttendanceController {
                 val time = InputView.inputTime()
                 InputValidator.validateTime(nickname, time, attendances)
                 attendances.addAttendance(nickname, time)
+                OutputView.printCheckAttendance(time)
             }
         }
     }

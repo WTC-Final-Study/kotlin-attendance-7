@@ -1,6 +1,7 @@
 package attendance.view
 
 import camp.nextstep.edu.missionutils.DateTimes
+import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
@@ -16,6 +17,13 @@ object OutputView {
         println("3. 크루별 출석 기록 확인")
         println("4. 제적 위험자 확인")
         println("Q. 종료")
+    }
+
+    fun printCheckAttendance(time: String) {
+        val date = todayDate()
+        val dayOfWeek = todayDayOfWeek()
+
+        println("$date ${dayOfWeek}요일 $time (출석)")
     }
 
     private fun todayDate(): String {
