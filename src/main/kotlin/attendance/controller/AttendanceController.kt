@@ -18,6 +18,7 @@ class AttendanceController {
                 val nickname = InputView.inputNickname()
                 InputValidator.validateNickname(nickname, attendances)
                 val time = InputView.inputTime()
+                InputValidator.validateTime(time)
             }
         }
     }
