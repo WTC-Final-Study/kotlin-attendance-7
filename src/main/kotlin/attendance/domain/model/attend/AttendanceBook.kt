@@ -7,10 +7,10 @@ import java.time.LocalDate
 import java.time.LocalTime
 
 class AttendanceBook() {
-    private val records: MutableList<Record> = init()
+    private val records: MutableList<Record> = mutableListOf()
 
-    private fun init(): MutableList<Record> {
-        return FileReader.getAttendance().toMutableList()
+    init {
+        records.addAll(FileReader.getAttendance())
     }
 
     fun existCrew(name: String): Boolean {
@@ -47,15 +47,16 @@ class AttendanceBook() {
         val target = records.filter { it.name == name }
         val result: MutableList<AttendUnit> = mutableListOf()
 
-        while (from.isBefore(to)) {
-            val record = target.firstOrNull { it.date.isEqual(from) }
+        var cur = from
+        while (cur.isBefore(to)) {
+            val record = target.firstOrNull { it.date.isEqual(cur) }
 
-            if (!CampusSchedule.isAttendableDate(from)) {
-                from.plusDays(1)
+            if (!CampusSchedule.isAttendableDate(cur)) {
+                cur = cur.plusDays(1)
                 continue
             }
-            result.add(AttendUnit(from, record?.time))
-            from.plusDays(1)
+            result.add(AttendUnit(cur, record?.time))
+            cur = cur.plusDays(1)
         }
         return result
     }
