@@ -1,6 +1,8 @@
 package attendance.domain.model.attend
 
 import attendance.data.FileReader
+import attendance.domain.model.rules.CampusSchedule
+import attendance.domain.model.rules.WarningStatus
 import java.time.LocalDate
 import java.time.LocalTime
 
@@ -41,7 +43,29 @@ class AttendanceBook() {
     }
 
     //3. 크루별 출석 기록 확인
-    fun getCrewRecords(name: String): List<Record> {
-        return records.filter { it.name == name }
+    fun getCrewAttendUnits(name: String, from: LocalDate, to: LocalDate): List<AttendUnit> {
+        val target = records.filter { it.name == name }
+        val result: MutableList<AttendUnit> = mutableListOf()
+
+        while (from.isBefore(to)) {
+            val record = target.firstOrNull { it.date.isEqual(from) }
+
+            if (!CampusSchedule.isAttendableDate(from)) {
+                from.plusDays(1)
+                continue
+            }
+            result.add(AttendUnit(from, record?.time))
+            from.plusDays(1)
+        }
+        return result
+    }
+
+    fun getWarningCrew(now: LocalDate): List<CrewAttendance> {
+        val grouped = records.filter { it.date.isBefore(now) }.groupBy({ it.name }, { AttendUnit(it.date, it.time) })
+        val crewAttendances = grouped.map { (name, units) ->
+            CrewAttendance(name, units)
+        }
+
+        return crewAttendances.filter { it.warningStatus != WarningStatus.NONE }
     }
 }

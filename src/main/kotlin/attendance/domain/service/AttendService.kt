@@ -31,28 +31,22 @@ class AttendService(
     }
 
     fun checkCrewRecord(name: String, now: LocalDate): CrewAttendance {
-        val records = attendanceBook.getCrewRecords(name)
-        val result = getAttendUnits(records, now)
+        val units = attendanceBook.getCrewAttendUnits(name, startDate, now)
 
         return CrewAttendance(
-            name, result
+            name, units
         )
     }
 
-    private fun getAttendUnits(records: List<Record>, now: LocalDate): List<AttendUnit> {
-        val cur = startDate
-        val result: MutableList<AttendUnit> = mutableListOf()
+    fun checkWarningCrews(now: LocalDate): List<CrewAttendance> {
+        val result = attendanceBook.getWarningCrew(now)
 
-        while (cur.isBefore(now)) {
-            val record = records.firstOrNull { it.date.isEqual(cur) }
-
-            if (!CampusSchedule.isAttendableDate(cur)) {
-                cur.plusDays(1)
-                continue
-            }
-            result.add(AttendUnit(cur, record?.time))
-            cur.plusDays(1)
-        }
-        return result
+        return result.sortedWith(
+            compareBy(
+                { it.warningStatus.priority },
+                { -(it.lateCount + it.absenceCount) },
+                { it.name }
+            )
+        )
     }
 }
