@@ -44,16 +44,15 @@ class Attendances {
         list.add(Pair(localDate, parseTime))
     }
 
-    fun getAttendanceTime(name: String, date: LocalDate): LocalTime? {
+    fun getAttendance(name: String): Map<LocalDate, LocalTime> {
         val userInfo = attendanceList[name]
+        val attendanceData = mutableMapOf<LocalDate, LocalTime>()
         userInfo?.let { data ->
             data.forEach { timeData ->
-                if(timeData.first.equals(date)){
-                    return timeData.second
-                }
+                attendanceData[timeData.first] = timeData.second
             }
         }
-        return null
+        return attendanceData
     }
 
     fun modifyAttendance(name: String, day: String, time: String): Pair<LocalDate, LocalTime>? {

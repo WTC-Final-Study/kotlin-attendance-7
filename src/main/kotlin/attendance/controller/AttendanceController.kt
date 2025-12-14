@@ -39,6 +39,12 @@ class AttendanceController {
                         println("null")
                     }
                 }
+                3 -> {
+                    val nickname = InputView.inputNickname()
+                    InputValidator.validateNickname(nickname, attendances)
+                    val attendances = attendances.getAttendance(nickname)
+                    OutputView.printAttendance(attendances)
+                }
             }
         }
     }

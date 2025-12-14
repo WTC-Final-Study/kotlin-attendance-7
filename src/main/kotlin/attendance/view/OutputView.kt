@@ -1,5 +1,6 @@
 package attendance.view
 
+import attendance.constant.OutputMessage
 import camp.nextstep.edu.missionutils.DateTimes
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -33,43 +34,98 @@ object OutputView {
         val dayOfWeek = printDayOfWeek(first.first.dayOfWeek.value)
         val parseTime = LocalTime.parse(time, DateTimeFormatter.ofPattern("HH:mm"))
 
-        var firstState  = "(출석)"
+        var firstState = "(출석)"
         var secondState = "(출석)"
         // 월요일 지각 체크
-        if(first.first.dayOfWeek.value == 1) {
-            if(first.second.isAfter(LocalTime.parse("13:00").plusMinutes(30))) {
+        if (first.first.dayOfWeek.value == 1) {
+            if (first.second.isAfter(LocalTime.parse("13:00").plusMinutes(30))) {
                 firstState = "(결석)"
-            }
-            else if(first.second.isAfter(LocalTime.parse("13:00").plusMinutes(5))) {
+            } else if (first.second.isAfter(LocalTime.parse("13:00").plusMinutes(5))) {
                 firstState = "(지각)"
             }
 
-            if(parseTime.isAfter(LocalTime.parse("13:00").plusMinutes(30))) {
+            if (parseTime.isAfter(LocalTime.parse("13:00").plusMinutes(30))) {
                 secondState = "(결석)"
-            }
-            else if(parseTime.isAfter(LocalTime.parse("13:00").plusMinutes(5))) {
+            } else if (parseTime.isAfter(LocalTime.parse("13:00").plusMinutes(5))) {
                 secondState = "(지각)"
             }
 
-        }
-        else {
-            if(first.second.isAfter(LocalTime.parse("10:00").plusMinutes(30))) {
+        } else {
+            if (first.second.isAfter(LocalTime.parse("10:00").plusMinutes(30))) {
                 firstState = "(결석)"
-            }
-            else if(first.second.isAfter(LocalTime.parse("10:00").plusMinutes(5))) {
+            } else if (first.second.isAfter(LocalTime.parse("10:00").plusMinutes(5))) {
                 firstState = "(지각)"
             }
 
-            if(parseTime.isAfter(LocalTime.parse("10:00").plusMinutes(30))) {
+            if (parseTime.isAfter(LocalTime.parse("10:00").plusMinutes(30))) {
                 secondState = "(결석)"
-            }
-            else if(parseTime.isAfter(LocalTime.parse("10:00").plusMinutes(5))) {
+            } else if (parseTime.isAfter(LocalTime.parse("10:00").plusMinutes(5))) {
                 secondState = "(지각)"
             }
         }
 
 
         println("$date $dayOfWeek ${first.second} $firstState -> $time ${secondState} 수정 완료!")
+    }
+
+    fun printAttendance(attendance: Map<LocalDate, LocalTime>) {
+        val todayDate = LocalDate.now().dayOfMonth
+        val empty = "--:--"
+        var check = 0
+        var late = 0
+        var noShow = 0
+
+        for (i in 1..todayDate) {
+            val date = LocalDate.of(2024, 12, i)
+            if (date.dayOfWeek.value <= 5) {
+                val formatter = DateTimeFormatter.ofPattern("MM월 dd일")
+                val day = date.format(formatter) + " " + printDayOfWeek(date.dayOfWeek.value)
+                val time = attendance[date]
+                var state = "(출석)"
+                if(time == null){
+                    println("$day $empty (결석)")
+                    noShow++
+                }else {
+                    if(date.dayOfWeek.value == 1) {
+                        if(time.isAfter(LocalTime.parse("13:00").plusMinutes(30))) {
+                            state = "(결석)"
+                            noShow++
+                        } else if(time.isAfter(LocalTime.parse("13:00").plusMinutes(5))) {
+                            state = "(지각)"
+                            late++
+                        } else {
+                            check++
+                        }
+                    } else {
+                        if(time.isAfter(LocalTime.parse("10:00").plusMinutes(30))) {
+                            state = "(결석)"
+                            noShow++
+                        } else if(time.isAfter(LocalTime.parse("10:00").plusMinutes(5))) {
+                            state = "(지각)"
+                            late++
+                        } else {
+                            check++
+                        }
+                    }
+                    println("$day $time $state")
+                }
+            } else continue
+        }
+
+        printStateResult(check, late, noShow)
+    }
+
+    fun printStateResult(check: Int, late: Int, noShow: Int) {
+        println("")
+        println("출석 : ${check}회")
+        println("지각 : ${late}회")
+        println("결석 : ${noShow}회")
+        println("")
+        when{
+            noShow > 5 -> println(OutputMessage.WEEDING.toString())
+            noShow >= 3 -> println(OutputMessage.INTERVIEW.toString())
+            noShow >= 2 -> println(OutputMessage.WARNING.toString())
+        }
     }
 
     fun printDayOfWeek(dayOfWeek: Int): String {
@@ -92,7 +148,7 @@ object OutputView {
 
     private fun todayDayOfWeek(): String {
         val current = LocalDateTime.now().dayOfWeek.value
-        when(current) {
+        when (current) {
             1 -> return "월"
             2 -> return "화"
             3 -> return "수"
