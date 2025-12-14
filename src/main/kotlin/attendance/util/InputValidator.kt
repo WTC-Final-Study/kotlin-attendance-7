@@ -4,6 +4,7 @@ import attendance.constant.ErrorMessage
 import attendance.model.Attendances
 import camp.nextstep.edu.missionutils.DateTimes
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
@@ -42,5 +43,24 @@ object InputValidator {
         require(dayNumber != null) { ErrorMessage.INVALID_FORMAT.toString() }
         require(dayNumber in 1..31) { ErrorMessage.INVALID_FORMAT.toString() }
         require(LocalDate.now().dayOfMonth >= dayNumber) { ErrorMessage.DAY_IS_FUTURE.toString() }
+
+        // 요일 검증
+        val date = LocalDate.of(2024,12,dayNumber)
+        val formatter = DateTimeFormatter.ofPattern("MM월 d일")
+        val dateFormat = date.format(formatter)
+        val dayOfWeek =
+        when(date.dayOfWeek.value) {
+            1 -> "월"
+            2 -> "화"
+            3 -> "수"
+            4 -> "목"
+            5 -> "금"
+            6 -> "토"
+            7 -> "일"
+            else -> " "
+        }
+
+        require(date.dayOfMonth <= 5) { ErrorMessage.DAY_IS_HOLIDAY.printDate("$dateFormat $dayOfWeek") }
+
     }
 }
