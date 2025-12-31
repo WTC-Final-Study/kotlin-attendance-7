@@ -2,6 +2,7 @@ package attendance.controller
 
 import attendance.constant.ErrorMessage
 import attendance.service.AttendanceManager
+import attendance.service.DateManager
 import attendance.validator.InputValidator
 import attendance.view.InputView
 
@@ -50,7 +51,12 @@ class AttendanceController {
     }
 
     private fun checkAttendance() {
-        inputNickname()
+        try {
+            DateManager.checkAttendanceDay()
+            val nickname = inputNickname()
+        } catch (e: Exception) {
+            throw e
+        }
     }
 
     private fun inputNickname(): String {
