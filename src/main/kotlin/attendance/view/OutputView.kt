@@ -1,6 +1,7 @@
 package attendance.view
 
 import attendance.model.Attendance
+import camp.nextstep.edu.missionutils.DateTimes
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -8,6 +9,17 @@ import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
 object OutputView {
+
+    fun attendanceInfo(time: String) {
+        val today = LocalDate.of(2024,12, LocalDate.now().dayOfMonth)
+        val dateFormatter = DateTimeFormatter.ofPattern("MM월 dd일")
+        val date = today.format(dateFormatter)
+        val dayOfWeek = getDayOfWeekKR(today)
+        val timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
+        val localDateTime = LocalTime.parse(time, timeFormatter)
+        val status = getLateStatus(dayOfWeek, localDateTime)
+        println("$date $dayOfWeek $time $status")
+    }
 
     fun modifyInfo(info: Attendance?, time: String, day: String) {
         val timeFormatter = DateTimeFormatter.ofPattern("HH:mm")

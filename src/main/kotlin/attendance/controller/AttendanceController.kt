@@ -60,6 +60,7 @@ class AttendanceController {
             AttendanceManager.checkAlreadyAttendance(nickname)
             val attendanceTime = inputTime(InputMessage.ATTENDANCE_TIME.toString())
             AttendanceManager.addAttendanceInfo(nickname, attendanceTime)
+            OutputView.attendanceInfo(attendanceTime)
         } catch (e: Exception) {
             throw e
         }
