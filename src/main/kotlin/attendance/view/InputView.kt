@@ -22,4 +22,9 @@ object InputView {
         println(InputMessage.ATTENDANCE_TIME.toString())
         return Console.readLine()
     }
+
+    fun readInput(text: String): String {
+        println(text)
+        return Console.readLine()
+    }
 }

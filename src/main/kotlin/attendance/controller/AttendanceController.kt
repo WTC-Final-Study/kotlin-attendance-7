@@ -1,6 +1,7 @@
 package attendance.controller
 
 import attendance.constant.ErrorMessage
+import attendance.constant.InputMessage
 import attendance.service.AttendanceManager
 import attendance.service.DateManager
 import attendance.validator.InputValidator
@@ -42,6 +43,7 @@ class AttendanceController {
                 // 출석 확인
                 "1" -> checkAttendance()
                 // 출석 수정
+                "2" -> modifyAttendance()
                 // 출석 기록
                 // 제적 위험자 확인
             }
@@ -78,6 +80,15 @@ class AttendanceController {
             InputValidator.timeFormatValidator(attendanceTime)
             DateManager.checkAttendanceTime(attendanceTime)
             return attendanceTime
+        }catch (e: Exception) {
+            throw e
+        }
+    }
+
+    private fun modifyAttendance() {
+        try {
+            val nickname = InputView.readInput(InputMessage.MODIFY_NICKNAME.toString())
+
         }catch (e: Exception) {
             throw e
         }
