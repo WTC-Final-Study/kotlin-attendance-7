@@ -46,11 +46,16 @@ class AttendanceController {
                 // 출석 수정
                 "2" -> modifyAttendance()
                 // 출석 기록
+                "3" -> printRecord()
                 // 제적 위험자 확인
             }
         } catch (e: Exception) {
             throw e
         }
+    }
+
+    private fun printRecord() {
+        val nickname = inputNickname(InputMessage.NICKNAME.toString())
     }
 
     private fun checkAttendance() {
