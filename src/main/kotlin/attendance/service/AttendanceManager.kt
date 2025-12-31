@@ -64,4 +64,8 @@ object AttendanceManager {
         }
         return filter.first()
     }
+
+    fun getAttendanceList(name: String): List<Attendance> {
+        return attendance.filter { it.name == name }
+    }
 }

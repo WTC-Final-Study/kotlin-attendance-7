@@ -1,5 +1,6 @@
 package attendance.view
 
+import attendance.constant.OutputMessage
 import attendance.model.Attendance
 import camp.nextstep.edu.missionutils.DateTimes
 import java.time.DayOfWeek
@@ -36,6 +37,26 @@ object OutputView {
             val infoStatus = getLateStatus(dayOfWeek, localDateTime)
             val date = getDate(info.datetime)
             println("$date $infoStatus -> $time $status 수정 완료!")
+        }
+    }
+
+    fun printRecordList(name: String, list: List<Attendance>) {
+        println(OutputMessage.ATTENDANCE_RECORD.toString().format(name))
+        for(i in 1..31) {
+            val filter = list.filter { it.datetime.dayOfMonth == i}
+            val noRecord = "--:-- (결석)"
+            if(filter.isNotEmpty()) {
+                val timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
+                val date = getDate(filter.first().datetime)
+                val dayOfWeek = getDayOfWeekKR(filter.first().datetime.toLocalDate())
+                val status = getLateStatus(dayOfWeek, filter.first().datetime.toLocalTime())
+                println("$date $status")
+            } else {
+                val localDate = LocalDate.of(2024,12,i)
+                val dayOfWeek = getDayOfWeekKR(localDate)
+                val dateFormatter = DateTimeFormatter.ofPattern("MM월 dd일")
+                println("${localDate.format(dateFormatter)} $dayOfWeek $noRecord")
+            }
         }
     }
 

@@ -56,6 +56,8 @@ class AttendanceController {
 
     private fun printRecord() {
         val nickname = inputNickname(InputMessage.NICKNAME.toString())
+        val recordList = AttendanceManager.getAttendanceList(nickname)
+        OutputView.printRecordList(nickname, recordList)
     }
 
     private fun checkAttendance() {
