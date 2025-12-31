@@ -42,22 +42,42 @@ object OutputView {
 
     fun printRecordList(name: String, list: List<Attendance>) {
         println(OutputMessage.ATTENDANCE_RECORD.toString().format(name))
+        var check = 0
+        var late = 0
+        var no = 0
         for(i in 1..31) {
             val filter = list.filter { it.datetime.dayOfMonth == i}
             val noRecord = "--:-- (결석)"
             if(filter.isNotEmpty()) {
-                val timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
                 val date = getDate(filter.first().datetime)
                 val dayOfWeek = getDayOfWeekKR(filter.first().datetime.toLocalDate())
                 val status = getLateStatus(dayOfWeek, filter.first().datetime.toLocalTime())
                 println("$date $status")
+                when(status) {
+                    "(출석)" -> check++
+                    "(지각)" -> late++
+                    "(결석)" -> no++
+                }
             } else {
                 val localDate = LocalDate.of(2024,12,i)
                 val dayOfWeek = getDayOfWeekKR(localDate)
                 val dateFormatter = DateTimeFormatter.ofPattern("MM월 dd일")
                 println("${localDate.format(dateFormatter)} $dayOfWeek $noRecord")
+                no++
             }
         }
+        printTotalStatus(check, late, no)
+    }
+
+    private fun printTotalStatus(check: Int, late: Int, no: Int) {
+        println("출석 : ${check}회")
+        println("지각 : ${late}회")
+        println("결석 : ${no}회")
+
+        val total = (late/3) + no
+        if(total > 5) println(OutputMessage.OUT.toString())
+        else if(total >= 3) println(OutputMessage.TALK.toString())
+        else if(total >= 2) println(OutputMessage.WARN.toString())
     }
 
     private fun getDate(date: LocalDateTime): String {
