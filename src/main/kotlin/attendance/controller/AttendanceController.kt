@@ -55,7 +55,7 @@ class AttendanceController {
     private fun checkAttendance() {
         try {
             DateManager.checkAttendanceDay()
-            val nickname = inputNickname()
+            val nickname = inputNickname(InputMessage.NICKNAME.toString())
             AttendanceManager.checkAlreadyAttendance(nickname)
             val attendanceTime = inputTime()
             AttendanceManager.addAttendanceInfo(nickname, attendanceTime)
@@ -64,9 +64,9 @@ class AttendanceController {
         }
     }
 
-    private fun inputNickname(): String {
+    private fun inputNickname(text: String): String {
         try {
-            val nickname = InputView.readNickName()
+            val nickname = InputView.readInput(text)
             AttendanceManager.checkExistStudent(nickname)
             return nickname
         }catch (e: Exception) {
@@ -87,10 +87,20 @@ class AttendanceController {
 
     private fun modifyAttendance() {
         try {
-            val nickname = InputView.readInput(InputMessage.MODIFY_NICKNAME.toString())
-            AttendanceManager.checkExistStudent(nickname)
+            val nickname = inputNickname(InputMessage.MODIFY_NICKNAME.toString())
+            val day = inputModifyDay()
         }catch (e: Exception) {
-            throw IllegalArgumentException(ErrorMessage.INVALID_NICKNAME.toString())
+            throw e
+        }
+    }
+
+    private fun inputModifyDay(): String {
+        try {
+            val day = InputView.readInput(InputMessage.MODIFY_DAY.toString())
+            InputValidator.validateDay(day)
+            return day
+        } catch (e: Exception) {
+            throw IllegalArgumentException(e.message, e)
         }
     }
 }

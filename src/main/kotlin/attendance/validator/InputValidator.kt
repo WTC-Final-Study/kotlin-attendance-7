@@ -22,4 +22,9 @@ object InputValidator {
             throw IllegalArgumentException(ErrorMessage.INVALID_FORMAT.toString(), e)
         }
     }
+
+    fun validateDay(day: String) {
+        require(day.toIntOrNull() != null) { ErrorMessage.INVALID_FORMAT.toString() }
+        require(day.toInt() in 1..31) { ErrorMessage.INVALID_FORMAT.toString() }
+    }
 }
