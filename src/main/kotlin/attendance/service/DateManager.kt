@@ -1,10 +1,10 @@
-package attendance.util
+package attendance.service
 
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
-object Date {
+object DateManager {
 
     fun getToday(): String {
         val todayMonth = LocalDate.now().month

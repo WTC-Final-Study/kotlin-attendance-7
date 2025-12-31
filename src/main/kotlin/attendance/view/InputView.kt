@@ -1,13 +1,13 @@
 package attendance.view
 
 import attendance.constant.InputMessage
-import attendance.util.Date
+import attendance.service.DateManager
 import camp.nextstep.edu.missionutils.Console
 
 object InputView {
 
     fun readValue(): String {
-        val today = Date.getToday()
+        val today = DateManager.getToday()
         println(InputMessage.GREETING.text.format(today))
         println(InputMessage.VALUE.toString())
         return Console.readLine()
