@@ -88,9 +88,9 @@ class AttendanceController {
     private fun modifyAttendance() {
         try {
             val nickname = InputView.readInput(InputMessage.MODIFY_NICKNAME.toString())
-
+            AttendanceManager.checkExistStudent(nickname)
         }catch (e: Exception) {
-            throw e
+            throw IllegalArgumentException(ErrorMessage.INVALID_NICKNAME.toString())
         }
     }
 }
