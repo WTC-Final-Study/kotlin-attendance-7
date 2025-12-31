@@ -74,6 +74,7 @@ class AttendanceController {
         try {
             val attendanceTime = InputView.readAttendanceTime()
             InputValidator.timeFormatValidator(attendanceTime)
+            DateManager.checkAttendanceTime(attendanceTime)
             return attendanceTime
         }catch (e: Exception) {
             throw e

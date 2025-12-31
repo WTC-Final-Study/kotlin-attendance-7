@@ -3,6 +3,8 @@ package attendance.service
 import attendance.constant.ErrorMessage
 import java.time.DayOfWeek
 import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
 object DateManager {
@@ -22,6 +24,26 @@ object DateManager {
         val todayDay = LocalDate.now().dayOfMonth
         val today = LocalDate.of(2024, todayMonth, todayDay)
         require(today.dayOfWeek.value in 1..5) { ErrorMessage.NOT_STUDY_TODAY.toString().format(getToday()) }
+    }
+
+    fun checkAttendanceTime(attendanceTime: String) {
+        val formatter = DateTimeFormatter.ofPattern("HH:mm")
+        val todayMonth = LocalDate.now().month
+        val todayDay = LocalDate.now().dayOfMonth
+        val today = LocalDate.of(2024, todayMonth, todayDay)
+        val studyTime = getStudyTime(today.dayOfWeek)
+        val attendance = LocalTime.parse(attendanceTime, formatter)
+        val start = LocalTime.parse(studyTime.first, formatter)
+        val end = LocalTime.parse(studyTime.second, formatter)
+        require(attendance in start..end) { ErrorMessage.NOT_OPEN_TIME.toString() }
+    }
+
+    private fun getStudyTime(dayOfWeek: DayOfWeek): Pair<String, String> {
+        if (dayOfWeek == DayOfWeek.MONDAY) {
+            return Pair("13:00", "18:00")
+        } else {
+            return Pair("10:00", "18:00")
+        }
     }
 
     private fun getDayOfWeekKR(date: LocalDate): String {
