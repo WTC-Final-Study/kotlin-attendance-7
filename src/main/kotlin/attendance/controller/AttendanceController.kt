@@ -9,21 +9,26 @@ class AttendanceController {
     fun run() {
         loadFileInfo()
         while (true) {
-            val input = inputValue()
-            if(input == "Q") break
+            try {
+                val input = inputValue()
+                if (input == "Q") break
+                choiceValue(input)
+            } catch (e: Exception) {
+                println(e.message)
+                break
+            }
         }
     }
 
     private fun inputValue(): String {
-        while (true) {
-            try{
-                val value = InputView.readValue()
-                InputValidator.validateFeature(value)
-                return value
-            } catch (e: IllegalArgumentException) {
-                println(ErrorMessage.INVALID_FORMAT.toString())
-            }
+        try {
+            val value = InputView.readValue()
+            InputValidator.validateFeature(value)
+            return value
+        }catch (e: Exception) {
+            throw IllegalArgumentException(ErrorMessage.INVALID_FORMAT.toString())
         }
+
     }
 
     private fun loadFileInfo() {
@@ -31,6 +36,12 @@ class AttendanceController {
     }
 
     private fun choiceValue(input: String) {
-
+        when (input) {
+            // 출석 확인
+            "1" -> {}
+            // 출석 수정
+            // 출석 기록
+            // 제적 위험자 확인
+        }
     }
 }
