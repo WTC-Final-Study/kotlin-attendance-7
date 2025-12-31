@@ -3,6 +3,8 @@ package attendance.service
 import attendance.model.Attendance
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.assertDoesNotThrow
+import org.junit.jupiter.api.assertThrows
 import java.time.LocalDateTime
 
 class AttendanceManagerTest {
@@ -16,5 +18,21 @@ class AttendanceManagerTest {
 
         assertThat(AttendanceManager.attendance)
             .contains(exceptList[0], exceptList[1])
+    }
+
+    @Test
+    fun `등록되지 않은 닉네임을 입력하면 예외가 발생한다`() {
+        AttendanceManager.loadFile()
+        assertThrows<IllegalArgumentException> {
+            AttendanceManager.checkExistStudent("조상준")
+        }
+    }
+
+    @Test
+    fun `등록된 닉네임을 입력하면 예외가 발생하지 않는다`() {
+        AttendanceManager.loadFile()
+        assertDoesNotThrow {
+            AttendanceManager.checkExistStudent("이든")
+        }
     }
 }
