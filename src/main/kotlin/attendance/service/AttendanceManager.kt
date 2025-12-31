@@ -1,0 +1,25 @@
+package attendance.service
+
+import attendance.model.Attendance
+import java.io.File
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
+
+object AttendanceManager {
+
+    val attendance = mutableListOf<Attendance>()
+
+    fun loadFile() {
+        val file = File("src/main/resources/attendances.csv")
+        file.readLines().drop(1).forEach { line ->
+            val(name, datetime) = line.split(",")
+            val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")
+            val localDateTime = LocalDateTime.parse(datetime, formatter)
+            val newAttendance = Attendance(
+                name = name,
+                datetime = localDateTime
+            )
+            attendance.add(newAttendance)
+        }
+    }
+}
