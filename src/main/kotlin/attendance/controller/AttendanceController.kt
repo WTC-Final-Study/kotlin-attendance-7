@@ -54,6 +54,7 @@ class AttendanceController {
         try {
             DateManager.checkAttendanceDay()
             val nickname = inputNickname()
+            AttendanceManager.checkAlreadyAttendance(nickname)
             val attendanceTime = inputTime()
             AttendanceManager.addAttendanceInfo(nickname, attendanceTime)
         } catch (e: Exception) {

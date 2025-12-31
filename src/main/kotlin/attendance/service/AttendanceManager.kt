@@ -1,6 +1,8 @@
 package attendance.service
 
+import attendance.constant.ErrorMessage
 import attendance.model.Attendance
+import camp.nextstep.edu.missionutils.DateTimes
 import java.io.File
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -28,6 +30,18 @@ object AttendanceManager {
 
     fun checkExistStudent(student: String) {
         require(studentList.contains(student))
+    }
+
+    fun checkAlreadyAttendance(student: String) {
+        val todayMonth = LocalDate.now().month
+        val todayDay = LocalDate.now().dayOfMonth
+        val today = LocalDate.of(2024, todayMonth, todayDay)
+        val filter = attendance.filter { it ->
+            it.name == student && it.datetime.month == today.month
+                    && it.datetime.year == today.year
+                    && it.datetime.dayOfMonth == today.dayOfMonth
+        }
+        require(filter.isEmpty()) { ErrorMessage.ALREADY_ATTENDANCE.toString() }
     }
 
     fun addAttendanceInfo(name: String, time: String) {
