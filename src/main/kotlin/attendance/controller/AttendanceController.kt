@@ -54,6 +54,7 @@ class AttendanceController {
         try {
             DateManager.checkAttendanceDay()
             val nickname = inputNickname()
+            val attendanceTime = inputTime()
         } catch (e: Exception) {
             throw e
         }
@@ -66,6 +67,16 @@ class AttendanceController {
             return nickname
         }catch (e: Exception) {
             throw IllegalArgumentException(ErrorMessage.INVALID_NICKNAME.toString())
+        }
+    }
+
+    private fun inputTime(): String {
+        try {
+            val attendanceTime = InputView.readAttendanceTime()
+            InputValidator.timeFormatValidator(attendanceTime)
+            return attendanceTime
+        }catch (e: Exception) {
+            throw e
         }
     }
 }

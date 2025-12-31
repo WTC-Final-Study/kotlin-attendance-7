@@ -17,4 +17,9 @@ object InputView {
         println(InputMessage.NICKNAME.toString())
         return Console.readLine()
     }
+
+    fun readAttendanceTime(): String {
+        println(InputMessage.ATTENDANCE_TIME.toString())
+        return Console.readLine()
+    }
 }
