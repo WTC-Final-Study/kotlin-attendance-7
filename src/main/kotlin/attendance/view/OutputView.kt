@@ -1,10 +1,64 @@
 package attendance.view
 
 import attendance.model.Attendance
+import java.time.DayOfWeek
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
 
 object OutputView {
 
-    fun modifyInfo(info: Attendance, time: String) {
+    fun modifyInfo(info: Attendance?, time: String, day: String) {
+        val timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
+        val dateTime = LocalTime.parse(time, timeFormatter)
+        val localDate = LocalDate.of(2024, 12, day.toInt())
+        val formatter = DateTimeFormatter.ofPattern("MM월 dd일")
+        val dayOfWeek = getDayOfWeekKR(localDate)
+        val status = getLateStatus(dayOfWeek, dateTime)
+        if(info == null) {
+            println("$formatter $dayOfWeek --:-- (결석) -> $time $status 수정 완료!")
+        } else {
+            val localDateTime = LocalDateTime.of(2024,12,day.toInt(),
+                info.datetime.hour, info.datetime.minute).toLocalTime()
+            val infoStatus = getLateStatus(dayOfWeek, localDateTime)
+            val date = getDate(info.datetime)
+            println("$date $infoStatus -> $time $status 수정 완료!")
+        }
+    }
 
+    private fun getDate(date: LocalDateTime): String {
+        val formatter = DateTimeFormatter.ofPattern("MM월 dd일")
+        val day = date.format(formatter)
+        val dayOfWeek = getDayOfWeekKR(date.toLocalDate())
+        val timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
+        return "$day $dayOfWeek ${date.format(timeFormatter)}"
+    }
+
+    private fun getDayOfWeekKR(date: LocalDate): String {
+        val dayOfWeek = date.dayOfWeek
+        return when(dayOfWeek) {
+            DayOfWeek.SUNDAY -> "일요일"
+            DayOfWeek.MONDAY -> "월요일"
+            DayOfWeek.TUESDAY -> "화요일"
+            DayOfWeek.WEDNESDAY -> "수요일"
+            DayOfWeek.THURSDAY -> "목요일"
+            DayOfWeek.FRIDAY -> "금요일"
+            DayOfWeek.SATURDAY -> "토요일"
+        }
+    }
+
+    private fun getLateStatus(dayOfWeek: String, time: LocalTime): String {
+        val startMonday = LocalTime.of(13, 0)
+        val start = LocalTime.of(10,0)
+        if(dayOfWeek == "월요일") {
+            if(time.isAfter(startMonday.plusMinutes(30))) return "(결석)"
+            else if(time.isAfter(startMonday.plusMinutes(5))) return "(지각)"
+            else return "(출석)"
+        } else {
+            if(time.isAfter(start.plusMinutes(30))) return "(결석)"
+            else if(time.isAfter(start.plusMinutes(5))) return "(지각)"
+            else return "(출석)"
+        }
     }
 }

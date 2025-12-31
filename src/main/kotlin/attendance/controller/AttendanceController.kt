@@ -6,6 +6,7 @@ import attendance.service.AttendanceManager
 import attendance.service.DateManager
 import attendance.validator.InputValidator
 import attendance.view.InputView
+import attendance.view.OutputView
 
 class AttendanceController {
     fun run() {
@@ -90,6 +91,8 @@ class AttendanceController {
             val nickname = inputNickname(InputMessage.MODIFY_NICKNAME.toString())
             val day = inputModifyDay()
             val time = inputTime(InputMessage.MODIFY_TIME.toString())
+            val attendance = AttendanceManager.getAttendanceInfo(nickname, day)
+            OutputView.modifyInfo(attendance, time, day)
         }catch (e: Exception) {
             throw e
         }
