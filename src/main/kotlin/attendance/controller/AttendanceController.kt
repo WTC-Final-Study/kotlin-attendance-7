@@ -45,11 +45,21 @@ class AttendanceController {
                 // 제적 위험자 확인
             }
         } catch (e: Exception) {
-
+            throw e
         }
     }
 
     private fun checkAttendance() {
-        val nickname = InputView.readNickName()
+        inputNickname()
+    }
+
+    private fun inputNickname(): String {
+        try {
+            val nickname = InputView.readNickName()
+            AttendanceManager.checkExistStudent(nickname)
+            return nickname
+        }catch (e: Exception) {
+            throw IllegalArgumentException(ErrorMessage.INVALID_NICKNAME.toString())
+        }
     }
 }

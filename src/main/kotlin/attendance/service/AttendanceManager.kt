@@ -8,6 +8,7 @@ import java.time.format.DateTimeFormatter
 object AttendanceManager {
 
     val attendance = mutableListOf<Attendance>()
+    val studentList = mutableSetOf<String>()
 
     fun loadFile() {
         val file = File("src/main/resources/attendances.csv")
@@ -19,7 +20,12 @@ object AttendanceManager {
                 name = name,
                 datetime = localDateTime
             )
+            studentList.add(name)
             attendance.add(newAttendance)
         }
+    }
+
+    fun checkExistStudent(student: String) {
+        require(studentList.contains(student))
     }
 }
