@@ -13,16 +13,6 @@ object InputView {
         return Console.readLine()
     }
 
-    fun readNickName(): String {
-        println(InputMessage.NICKNAME.toString())
-        return Console.readLine()
-    }
-
-    fun readAttendanceTime(): String {
-        println(InputMessage.ATTENDANCE_TIME.toString())
-        return Console.readLine()
-    }
-
     fun readInput(text: String): String {
         println(text)
         return Console.readLine()

@@ -55,4 +55,13 @@ object AttendanceManager {
         )
         attendance.add(newAttendanceInfo)
     }
+
+    fun getAttendanceInfo(name: String, day: String): Attendance? {
+        val filter = attendance.filter { it.name == name &&
+        it.datetime.dayOfMonth == day.toInt()}
+        if(filter.isEmpty()) {
+            return null
+        }
+        return filter.first()
+    }
 }

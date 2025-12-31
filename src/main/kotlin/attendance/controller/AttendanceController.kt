@@ -57,7 +57,7 @@ class AttendanceController {
             DateManager.checkAttendanceDay()
             val nickname = inputNickname(InputMessage.NICKNAME.toString())
             AttendanceManager.checkAlreadyAttendance(nickname)
-            val attendanceTime = inputTime()
+            val attendanceTime = inputTime(InputMessage.ATTENDANCE_TIME.toString())
             AttendanceManager.addAttendanceInfo(nickname, attendanceTime)
         } catch (e: Exception) {
             throw e
@@ -74,9 +74,9 @@ class AttendanceController {
         }
     }
 
-    private fun inputTime(): String {
+    private fun inputTime(text:String) : String {
         try {
-            val attendanceTime = InputView.readAttendanceTime()
+            val attendanceTime = InputView.readInput(text)
             InputValidator.timeFormatValidator(attendanceTime)
             DateManager.checkAttendanceTime(attendanceTime)
             return attendanceTime
@@ -89,6 +89,7 @@ class AttendanceController {
         try {
             val nickname = inputNickname(InputMessage.MODIFY_NICKNAME.toString())
             val day = inputModifyDay()
+            val time = inputTime(InputMessage.MODIFY_TIME.toString())
         }catch (e: Exception) {
             throw e
         }
