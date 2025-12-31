@@ -98,6 +98,7 @@ class AttendanceController {
         try {
             val day = InputView.readInput(InputMessage.MODIFY_DAY.toString())
             InputValidator.validateDay(day)
+            DateManager.checkModifyDay(day)
             return day
         } catch (e: Exception) {
             throw IllegalArgumentException(e.message, e)

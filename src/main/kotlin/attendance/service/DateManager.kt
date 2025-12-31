@@ -26,6 +26,17 @@ object DateManager {
         require(today.dayOfWeek.value in 1..5) { ErrorMessage.NOT_STUDY_TODAY.toString().format(getToday()) }
     }
 
+    fun checkModifyDay(day: String) {
+        val todayMonth = LocalDate.now().month
+        val todayDay = day.toInt()
+        val day = LocalDate.of(2024, todayMonth, todayDay)
+        val formatter = DateTimeFormatter.ofPattern("MM월 dd일")
+        val dayOfWeek = getDayOfWeekKR(day)
+        val result = "${day.format(formatter)} $dayOfWeek"
+        require(day.dayOfWeek.value in 1..5) { ErrorMessage.NOT_STUDY_TODAY.toString().format(result)}
+        require(day <= LocalDate.now()) { ErrorMessage.NOT_FUTURE.toString() }
+    }
+
     fun checkAttendanceTime(attendanceTime: String) {
         val formatter = DateTimeFormatter.ofPattern("HH:mm")
         val todayMonth = LocalDate.now().month
