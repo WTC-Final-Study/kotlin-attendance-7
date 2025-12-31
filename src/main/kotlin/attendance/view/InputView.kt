@@ -12,4 +12,9 @@ object InputView {
         println(InputMessage.VALUE.toString())
         return Console.readLine()
     }
+
+    fun readNickName(): String {
+        println(InputMessage.NICKNAME.toString())
+        return Console.readLine()
+    }
 }

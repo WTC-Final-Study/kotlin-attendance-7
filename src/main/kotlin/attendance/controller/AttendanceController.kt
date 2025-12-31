@@ -12,7 +12,7 @@ class AttendanceController {
             try {
                 val input = inputValue()
                 if (input == "Q") break
-                choiceValue(input)
+                executeValue(input)
             } catch (e: Exception) {
                 println(e.message)
                 break
@@ -35,13 +35,21 @@ class AttendanceController {
         AttendanceManager.loadFile()
     }
 
-    private fun choiceValue(input: String) {
-        when (input) {
-            // 출석 확인
-            "1" -> {}
-            // 출석 수정
-            // 출석 기록
-            // 제적 위험자 확인
+    private fun executeValue(input: String) {
+        try{
+            when (input) {
+                // 출석 확인
+                "1" -> checkAttendance()
+                // 출석 수정
+                // 출석 기록
+                // 제적 위험자 확인
+            }
+        } catch (e: Exception) {
+
         }
+    }
+
+    private fun checkAttendance() {
+        val nickname = InputView.readNickName()
     }
 }
