@@ -68,4 +68,8 @@ object AttendanceManager {
     fun getAttendanceList(name: String): List<Attendance> {
         return attendance.filter { it.name == name }
     }
+
+    fun getStudentList() = studentList.toList()
+
+    fun getAttendanceRecord() = attendance
 }

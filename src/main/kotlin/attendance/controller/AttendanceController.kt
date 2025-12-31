@@ -48,10 +48,17 @@ class AttendanceController {
                 // 출석 기록
                 "3" -> printRecord()
                 // 제적 위험자 확인
+                "4" -> printWarnList()
             }
         } catch (e: Exception) {
             throw e
         }
+    }
+
+    private fun printWarnList() {
+        val attendances = AttendanceManager.getAttendanceRecord()
+        val students = AttendanceManager.getStudentList()
+        OutputView.printDangerList(attendances, students)
     }
 
     private fun printRecord() {

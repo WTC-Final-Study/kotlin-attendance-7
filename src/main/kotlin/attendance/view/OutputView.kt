@@ -69,6 +69,10 @@ object OutputView {
         printTotalStatus(check, late, no)
     }
 
+    fun printDangerList(list: List<Attendance>, students: List<String>) {
+        println(OutputMessage.WARNING_LIST.toString())
+    }
+
     private fun printTotalStatus(check: Int, late: Int, no: Int) {
         println("출석 : ${check}회")
         println("지각 : ${late}회")
