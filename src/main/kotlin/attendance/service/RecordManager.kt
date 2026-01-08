@@ -34,6 +34,15 @@ object RecordManager {
         return record
     }
 
+    fun modifyRecord(nickname: String, time: LocalDateTime): Pair<Record, Record> {
+        val before = records.first { it.name == nickname && it.datetime.dayOfMonth == time.dayOfMonth }
+        val status = getAttendanceStatus(time)
+        val after = Record(nickname, time, status)
+        records.remove(before)
+        records.add(after)
+        return Pair(before, after)
+    }
+
     private fun getAttendanceStatus(datetime: LocalDateTime): Status {
         val dayOfWeek = datetime.dayOfWeek
         val start = if (dayOfWeek == DayOfWeek.MONDAY) datetime.withHour(13).withMinute(0)
