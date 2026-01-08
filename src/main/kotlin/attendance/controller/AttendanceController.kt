@@ -57,5 +57,6 @@ class AttendanceController {
         val day = InputView.input(InputMessage.MODIFY_DAY.toString())
         InputValidator.validateDayFormat(day)
         RecordValidator.validateExistRecord(nickname, day)
+        val time = InputView.input(InputMessage.MODIFY_TIME.toString())
     }
 }
