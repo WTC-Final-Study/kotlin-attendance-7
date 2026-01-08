@@ -67,5 +67,6 @@ class AttendanceController {
 
     private fun printRecord() {
         val nickname = InputView.input(InputMessage.NICKNAME.toString())
+        RecordValidator.validateNickname(nickname)
     }
 }
