@@ -93,19 +93,29 @@ object OutputView {
     }
 
     private fun printOutTarget(out: List<Out>) {
-        out.sortedByDescending { it.lateCount + it.noShowCount }.forEach {
+        out.sortedWith(
+            compareByDescending<Out> { it.lateCount + it.noShowCount }
+                .thenBy { it.nickname }
+        ).forEach {
             println("- ${it.nickname}: 결석 ${it.noShowCount}회, 지각 ${it.lateCount}회 (제적)")
+
         }
     }
 
     private fun printTalkTarget(out: List<Out>) {
-        out.sortedByDescending { it.lateCount + it.noShowCount }.forEach {
+        out.sortedWith(
+            compareByDescending<Out> { it.lateCount + it.noShowCount }
+                .thenBy { it.nickname }
+        ).forEach {
             println("- ${it.nickname}: 결석 ${it.noShowCount}회, 지각 ${it.lateCount}회 (면담)")
         }
     }
 
     private fun printWarnTarget(out: List<Out>) {
-        out.sortedByDescending { it.lateCount + it.noShowCount }.forEach {
+        out.sortedWith(
+            compareByDescending<Out> { it.lateCount + it.noShowCount }
+                .thenBy { it.nickname }
+        ).forEach {
             println("- ${it.nickname}: 결석 ${it.noShowCount}회, 지각 ${it.lateCount}회 (경고)")
         }
     }
