@@ -2,7 +2,6 @@ package attendance.service
 
 import attendance.constant.Status
 import attendance.model.Record
-import attendance.util.DateManager
 import java.io.File
 import java.time.DayOfWeek
 import java.time.LocalDateTime
@@ -12,7 +11,15 @@ object RecordManager {
 
     private val records = mutableListOf<Record>()
 
-    fun getRecords() = records
+    fun getAllRecords() = records
+
+    fun getUserRecords(nickname: String): List<Record> {
+        return records.filter { it.name == nickname }
+    }
+
+    fun getRecordWithDay(nickname: String, day: Int): Record? {
+        return records.firstOrNull { it.name == nickname && it.datetime.dayOfMonth == day }
+    }
 
     fun loadRecords() {
         val file = File("src/main/resources/attendances.csv")

@@ -1,5 +1,6 @@
 package attendance.view
 
+import attendance.constant.Status
 import attendance.constant.message.OutputMessage
 import attendance.model.Record
 import attendance.util.DateManager
@@ -34,6 +35,29 @@ object OutputView {
         val timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
         println("${recordTime.format(dateFormatter)} $dayOfWeekKR ${recordTime.format(timeFormatter)} $status " +
                 "-> ${records.second.datetime.format(timeFormatter)} ${records.second.status}")
+    }
+
+    fun printRecordTitle(nickname: String) {
+        println(OutputMessage.RECORD_LIST.toString().format(nickname))
+        println()
+    }
+
+    fun printRecordIsExist(record: Record) {
+        val recordTime = record.datetime
+        val status = record.status
+        val dayOfWeekKR = getDayOfWeekKR(recordTime)
+        val dateFormatter = DateTimeFormatter.ofPattern("MM월 d일")
+        val timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
+        println("${recordTime.format(dateFormatter)} $dayOfWeekKR ${recordTime.format(timeFormatter)} $status")
+    }
+
+    fun printRecordIsNotExist(day: Int) {
+        val datetime = DateManager.now().withDayOfMonth(day)
+        val dayOfWeekKR = getDayOfWeekKR(datetime)
+        val status = Status.NOSHOW
+        val time = "--:--"
+        val dateFormatter = DateTimeFormatter.ofPattern("MM월 d일")
+        println("${datetime.format(dateFormatter)} $dayOfWeekKR $time $status")
     }
 
     private fun getDayOfWeekKR(datetime: LocalDateTime): String {

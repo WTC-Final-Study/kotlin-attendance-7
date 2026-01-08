@@ -12,10 +12,17 @@ object DateManager {
         return LocalDateTime.of(date,now.toLocalTime())
     }
 
-    fun isHoliday(): Boolean {
+    fun isHolidayToday(): Boolean {
         val today = now()
         if(today.dayOfWeek == DayOfWeek.SATURDAY || today.dayOfWeek == DayOfWeek.SUNDAY
             || today.dayOfMonth == 25) return true
+        return false
+    }
+
+    fun isHoliday(day: Int): Boolean {
+        val date = now().withDayOfMonth(day)
+        if(date.dayOfWeek == DayOfWeek.SATURDAY || date.dayOfWeek == DayOfWeek.SUNDAY
+            || date.dayOfMonth == 25) return true
         return false
     }
 }

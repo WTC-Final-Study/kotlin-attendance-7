@@ -38,7 +38,7 @@ class AttendanceController {
     }
 
     private fun addRecord() {
-        if(DateManager.isHoliday()) {
+        if(DateManager.isHolidayToday()) {
             OutputView.printWithTodayDate(ErrorMessage.IS_HOLIDAY.toString())
             return
         }
@@ -68,5 +68,14 @@ class AttendanceController {
     private fun printRecord() {
         val nickname = InputView.input(InputMessage.NICKNAME.toString())
         RecordValidator.validateNickname(nickname)
+        val day = DateManager.now().dayOfMonth
+        OutputView.printRecordTitle(nickname)
+        for (i in 1..day) {
+            if(!DateManager.isHoliday(i)) {
+                val record = RecordManager.getRecordWithDay(nickname, i)
+                if (record != null) OutputView.printRecordIsExist(record)
+                else OutputView.printRecordIsNotExist(i)
+            }
+        }
     }
 }
