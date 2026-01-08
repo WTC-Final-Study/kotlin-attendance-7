@@ -16,10 +16,10 @@ class AttendanceController {
 
     fun run() {
         loadRecords()
-        while(true) {
+        while (true) {
             val feature = inputFeature()
-            if(feature == "q" || feature == "Q") break
-            when(feature.toInt()) {
+            if (feature == "q" || feature == "Q") break
+            when (feature.toInt()) {
                 1 -> addRecord()
                 2 -> modifyRecord()
                 3 -> printRecord()
@@ -28,22 +28,22 @@ class AttendanceController {
         }
     }
 
-    private fun loadRecords() {
-        RecordManager.loadRecords()
-    }
+private fun loadRecords() {
+    RecordManager.loadRecords()
+}
 
-    private fun inputFeature(): String {
-        OutputView.printWithTodayDate(OutputMessage.WELCOME.toString())
-        val input = InputView.input(InputMessage.FEATURE.toString())
-        InputValidator.validateFeature(input)
-        return input
-    }
+private fun inputFeature(): String {
+    OutputView.printWithTodayDate(OutputMessage.WELCOME.toString())
+    val input = InputView.input(InputMessage.FEATURE.toString())
+    InputValidator.validateFeature(input)
+    return input
+}
 
-    private fun addRecord() {
-        if(DateManager.isHolidayToday()) {
-            OutputView.printWithTodayDate(ErrorMessage.IS_HOLIDAY.toString())
-            return
-        }
+private fun addRecord() {
+    if (DateManager.isHolidayToday()) {
+        throw IllegalArgumentException(OutputView.printWithTodayDate(ErrorMessage.IS_HOLIDAY.toString()))
+    }
+    try {
         val nickname = InputView.input(InputMessage.NICKNAME.toString())
         RecordValidator.validateNickname(nickname)
         RecordValidator.validateNoCheck(nickname)
@@ -52,46 +52,49 @@ class AttendanceController {
         val newTime = DateTimeParser.mergeDateAndTime(time)
         val record = RecordManager.addRecord(nickname, newTime)
         OutputView.printNewRecord(record)
+    } catch (e: IllegalArgumentException) {
+        throw e
     }
+}
 
-    private fun modifyRecord() {
-        val nickname = InputView.input(InputMessage.MODIFY_NICKNAME.toString())
-        RecordValidator.validateNickname(nickname)
-        val day = InputView.input(InputMessage.MODIFY_DAY.toString())
-        InputValidator.validateDayFormat(day)
-        RecordValidator.validateExistRecord(nickname, day)
-        val time = InputView.input(InputMessage.MODIFY_TIME.toString())
-        InputValidator.validateTimeFormat(time, DateManager.now().withDayOfYear(day.toInt()))
-        val modifyTime = DateTimeParser.mergeDateAndTime(time, DateManager.now().withDayOfYear(day.toInt()))
-        val records = RecordManager.modifyRecord(nickname, modifyTime)
-        OutputView.printModifyRecord(records)
-    }
+private fun modifyRecord() {
+    val nickname = InputView.input(InputMessage.MODIFY_NICKNAME.toString())
+    RecordValidator.validateNickname(nickname)
+    val day = InputView.input(InputMessage.MODIFY_DAY.toString())
+    InputValidator.validateDayFormat(day)
+    RecordValidator.validateExistRecord(nickname, day)
+    val time = InputView.input(InputMessage.MODIFY_TIME.toString())
+    InputValidator.validateTimeFormat(time, DateManager.now().withDayOfYear(day.toInt()))
+    val modifyTime = DateTimeParser.mergeDateAndTime(time, DateManager.now().withDayOfYear(day.toInt()))
+    val records = RecordManager.modifyRecord(nickname, modifyTime)
+    OutputView.printModifyRecord(records)
+}
 
-    private fun printRecord() {
-        val nickname = InputView.input(InputMessage.NICKNAME.toString())
-        RecordValidator.validateNickname(nickname)
-        val day = DateManager.now().dayOfMonth
-        OutputView.printRecordTitle(nickname)
-        for (i in 1..day) {
-            if(!DateManager.isHoliday(i)) {
-                val record = RecordManager.getRecordWithDay(nickname, i)
-                if (record != null) OutputView.printRecordIsExist(record)
-                else OutputView.printRecordIsNotExist(i)
-            }
+private fun printRecord() {
+    val nickname = InputView.input(InputMessage.NICKNAME.toString())
+    RecordValidator.validateNickname(nickname)
+    val day = DateManager.now().dayOfMonth
+    OutputView.printRecordTitle(nickname)
+    for (i in 1..day) {
+        if (!DateManager.isHoliday(i)) {
+            val record = RecordManager.getRecordWithDay(nickname, i)
+            if (record != null) OutputView.printRecordIsExist(record)
+            else OutputView.printRecordIsNotExist(i)
         }
-        printStat(nickname)
     }
+    printStat(nickname)
+}
 
-    private fun printStat(nickname: String) {
-        val records = RecordManager.getUserRecords(nickname)
-        val statCount = StatManager.calcStatWithNickname(records)
-        OutputView.printStatCount(statCount)
-        OutputView.printWarn(statCount)
-    }
+private fun printStat(nickname: String) {
+    val records = RecordManager.getUserRecords(nickname)
+    val statCount = StatManager.calcStatWithNickname(records)
+    OutputView.printStatCount(statCount)
+    OutputView.printWarn(statCount)
+}
 
-    private fun printOut() {
-        val users = RecordManager.getAllUsers()
-        val outList = StatManager.calcWarnList(RecordManager.getAllRecords(), users)
-        OutputView.printOutList(outList)
-    }
+private fun printOut() {
+    val users = RecordManager.getAllUsers()
+    val outList = StatManager.calcWarnList(RecordManager.getAllRecords(), users)
+    OutputView.printOutList(outList)
+}
 }

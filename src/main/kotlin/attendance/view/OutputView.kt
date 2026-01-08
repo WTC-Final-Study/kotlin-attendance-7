@@ -13,12 +13,12 @@ import java.time.format.DateTimeFormatter
 
 object OutputView {
 
-    fun printWithTodayDate(text: String) {
+    fun printWithTodayDate(text: String): String {
         val today = DateManager.now()
         val dayOfWeekKR = getDayOfWeekKR(today)
         val dateFormatter = DateTimeFormatter.ofPattern("MM월 d일")
         val todayString = "${today.format(dateFormatter)} $dayOfWeekKR"
-        println(text.format(todayString))
+        return text.format(todayString)
     }
 
     fun printNewRecord(record: Record) {
