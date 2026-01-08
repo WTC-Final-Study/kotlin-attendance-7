@@ -27,11 +27,16 @@ object InputValidator {
         checkOpenTime(input, time)
     }
 
+    fun validateDayFormat(input: String) {
+        require(input.toIntOrNull() != null) { ErrorMessage.INVALID_FORMAT.toString() }
+        require(input.toInt() in 1..31) { ErrorMessage.INVALID_FORMAT.toString() }
+    }
+
     fun checkOpenTime(input: String, time: LocalDateTime) {
         val dayOfWeek = time.dayOfWeek
         val rawInputTime = input.split(":")
-        val startTime = if(dayOfWeek == DayOfWeek.MONDAY) time.withHour(13).withMinute(0)
-            else time.withHour(10).withMinute(0)
+        val startTime = if (dayOfWeek == DayOfWeek.MONDAY) time.withHour(13).withMinute(0)
+        else time.withHour(10).withMinute(0)
         val endTime = time.withHour(18).withMinute(0)
         val inputTime = time.withHour(rawInputTime.first().toInt())
             .withMinute(rawInputTime.last().toInt())
