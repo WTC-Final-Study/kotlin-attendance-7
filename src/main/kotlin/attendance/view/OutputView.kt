@@ -8,12 +8,12 @@ import java.time.format.DateTimeFormatter
 
 object OutputView {
 
-    fun welcome() {
+    fun printWithTodayDate(text: String) {
         val today = DateManager.now()
         val dayOfWeekKR = getDayOfWeekKR(today)
         val dateFormatter = DateTimeFormatter.ofPattern("MM월 d일")
         val todayString = "${today.format(dateFormatter)} $dayOfWeekKR"
-        println(OutputMessage.WELCOME.toString().format(todayString))
+        println(text.format(todayString))
     }
 
     private fun getDayOfWeekKR(datetime: LocalDateTime): String {

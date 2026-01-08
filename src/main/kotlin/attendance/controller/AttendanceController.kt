@@ -1,7 +1,10 @@
 package attendance.controller
 
+import attendance.constant.message.ErrorMessage
 import attendance.constant.message.InputMessage
+import attendance.constant.message.OutputMessage
 import attendance.service.RecordManager
+import attendance.util.DateManager
 import attendance.util.InputValidator
 import attendance.view.InputView
 import attendance.view.OutputView
@@ -13,6 +16,9 @@ class AttendanceController {
         while(true) {
             val feature = inputFeature()
             if(feature == "q" || feature == "Q") break
+            when(feature.toInt()) {
+                1 -> addRecord()
+            }
         }
     }
 
@@ -21,9 +27,17 @@ class AttendanceController {
     }
 
     private fun inputFeature(): String {
-        OutputView.welcome()
+        OutputView.printWithTodayDate(OutputMessage.WELCOME.toString())
         val input = InputView.input(InputMessage.FEATURE.toString())
         InputValidator.validateFeature(input)
         return input
+    }
+
+    private fun addRecord() {
+        if(DateManager.isHoliday()) {
+            OutputView.printWithTodayDate(ErrorMessage.IS_HOLIDAY.toString())
+            return
+        }
+
     }
 }
