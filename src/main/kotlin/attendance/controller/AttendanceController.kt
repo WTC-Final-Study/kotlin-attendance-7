@@ -6,6 +6,7 @@ import attendance.constant.message.OutputMessage
 import attendance.service.RecordManager
 import attendance.util.DateManager
 import attendance.util.InputValidator
+import attendance.util.RecordValidator
 import attendance.view.InputView
 import attendance.view.OutputView
 
@@ -39,5 +40,6 @@ class AttendanceController {
             return
         }
         val nickname = InputView.input(InputMessage.ADD_NICKNAME.toString())
+        RecordValidator.validateNickname(nickname, RecordManager.getRecords())
     }
 }
