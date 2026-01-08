@@ -12,7 +12,7 @@ class RecordValidatorTest {
         assertThrows<IllegalArgumentException> {
             RecordManager.loadRecords()
             val input = "조상준"
-            RecordValidator.validateNickname(input, RecordManager.getRecords())
+            RecordValidator.validateNickname(input)
         }
     }
 
@@ -21,7 +21,7 @@ class RecordValidatorTest {
         assertDoesNotThrow {
             RecordManager.loadRecords()
             val input = "빙티"
-            RecordValidator.validateNickname(input, RecordManager.getRecords())
+            RecordValidator.validateNickname(input)
         }
     }
 }
