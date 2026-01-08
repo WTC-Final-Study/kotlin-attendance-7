@@ -4,6 +4,7 @@ import attendance.constant.message.ErrorMessage
 import attendance.constant.message.InputMessage
 import attendance.constant.message.OutputMessage
 import attendance.service.RecordManager
+import attendance.service.StatManager
 import attendance.util.DateManager
 import attendance.util.DateTimeParser
 import attendance.util.InputValidator
@@ -77,5 +78,12 @@ class AttendanceController {
                 else OutputView.printRecordIsNotExist(i)
             }
         }
+        printStat(nickname)
+    }
+
+    private fun printStat(nickname: String) {
+        val records = RecordManager.getUserRecords(nickname)
+        val statCount = StatManager.calcStatWithNickname(nickname, records)
+        OutputView.printStatCount(statCount)
     }
 }

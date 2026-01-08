@@ -1,6 +1,6 @@
 package attendance.service
 
-import attendance.constant.Status
+import attendance.constant.State
 import attendance.model.Record
 import java.io.File
 import java.time.DayOfWeek
@@ -50,14 +50,14 @@ object RecordManager {
         return Pair(before, after)
     }
 
-    private fun getAttendanceStatus(datetime: LocalDateTime): Status {
+    private fun getAttendanceStatus(datetime: LocalDateTime): State {
         val dayOfWeek = datetime.dayOfWeek
         val start = if (dayOfWeek == DayOfWeek.MONDAY) datetime.withHour(13).withMinute(0)
             else datetime.withHour(10).withMinute(0)
         when {
-            datetime.isAfter(start.plusMinutes(30)) -> return Status.NOSHOW
-            datetime.isAfter(start.plusMinutes(5)) -> return Status.LATE
-            else -> return Status.ATTENDANCE
+            datetime.isAfter(start.plusMinutes(30)) -> return State.NOSHOW
+            datetime.isAfter(start.plusMinutes(5)) -> return State.LATE
+            else -> return State.ATTENDANCE
         }
     }
 }

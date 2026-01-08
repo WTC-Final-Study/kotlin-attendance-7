@@ -1,8 +1,9 @@
 package attendance.view
 
-import attendance.constant.Status
+import attendance.constant.State
 import attendance.constant.message.OutputMessage
 import attendance.model.Record
+import attendance.model.StatCount
 import attendance.util.DateManager
 import java.time.DayOfWeek
 import java.time.LocalDateTime
@@ -20,7 +21,7 @@ object OutputView {
 
     fun printNewRecord(record: Record) {
         val recordTime = record.datetime
-        val status = record.status
+        val status = record.state
         val dayOfWeekKR = getDayOfWeekKR(recordTime)
         val dateFormatter = DateTimeFormatter.ofPattern("MM월 d일")
         val timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
@@ -29,12 +30,12 @@ object OutputView {
 
     fun printModifyRecord(records: Pair<Record, Record>) {
         val recordTime = records.first.datetime
-        val status = records.first.status
+        val status = records.first.state
         val dayOfWeekKR = getDayOfWeekKR(recordTime)
         val dateFormatter = DateTimeFormatter.ofPattern("MM월 d일")
         val timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
         println("${recordTime.format(dateFormatter)} $dayOfWeekKR ${recordTime.format(timeFormatter)} $status " +
-                "-> ${records.second.datetime.format(timeFormatter)} ${records.second.status}")
+                "-> ${records.second.datetime.format(timeFormatter)} ${records.second.state}")
     }
 
     fun printRecordTitle(nickname: String) {
@@ -44,7 +45,7 @@ object OutputView {
 
     fun printRecordIsExist(record: Record) {
         val recordTime = record.datetime
-        val status = record.status
+        val status = record.state
         val dayOfWeekKR = getDayOfWeekKR(recordTime)
         val dateFormatter = DateTimeFormatter.ofPattern("MM월 d일")
         val timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
@@ -54,10 +55,17 @@ object OutputView {
     fun printRecordIsNotExist(day: Int) {
         val datetime = DateManager.now().withDayOfMonth(day)
         val dayOfWeekKR = getDayOfWeekKR(datetime)
-        val status = Status.NOSHOW
+        val state = State.NOSHOW
         val time = "--:--"
         val dateFormatter = DateTimeFormatter.ofPattern("MM월 d일")
-        println("${datetime.format(dateFormatter)} $dayOfWeekKR $time $status")
+        println("${datetime.format(dateFormatter)} $dayOfWeekKR $time $state")
+    }
+
+    fun printStatCount(count: StatCount) {
+        println()
+        println(OutputMessage.ATTENDANCE.toString().format(count.attendance))
+        println(OutputMessage.LATE.toString().format(count.late))
+        println(OutputMessage.NOSHOW.toString().format(count.noShow))
     }
 
     private fun getDayOfWeekKR(datetime: LocalDateTime): String {

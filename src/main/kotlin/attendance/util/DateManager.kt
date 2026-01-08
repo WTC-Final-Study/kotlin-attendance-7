@@ -7,7 +7,7 @@ import java.time.LocalDateTime
 object DateManager {
 
     fun now(): LocalDateTime {
-        val now = LocalDateTime.now().plusDays(15)
+        val now = LocalDateTime.now().plusDays(7)
         val date = LocalDate.of(2024, 12, now.dayOfMonth)
         return LocalDateTime.of(date,now.toLocalTime())
     }

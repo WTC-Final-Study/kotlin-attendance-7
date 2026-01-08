@@ -1,6 +1,6 @@
 package attendance.constant
 
-enum class Status(val text: String) {
+enum class State(val text: String) {
     ATTENDANCE("(출석)"),
     LATE("(지각)"),
     NOSHOW("(결석)");

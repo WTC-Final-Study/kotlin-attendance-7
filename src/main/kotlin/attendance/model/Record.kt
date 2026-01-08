@@ -1,10 +1,10 @@
 package attendance.model
 
-import attendance.constant.Status
+import attendance.constant.State
 import java.time.LocalDateTime
 
 data class Record(
     val name: String,
     val datetime: LocalDateTime,
-    val status: Status
+    val state: State
 )
