@@ -5,6 +5,7 @@ import attendance.constant.message.InputMessage
 import attendance.constant.message.OutputMessage
 import attendance.service.RecordManager
 import attendance.util.DateManager
+import attendance.util.DateTimeParser
 import attendance.util.InputValidator
 import attendance.util.RecordValidator
 import attendance.view.InputView
@@ -44,5 +45,7 @@ class AttendanceController {
         RecordValidator.validateNoCheck(nickname)
         val time = InputView.input(InputMessage.ADD_TIME.toString())
         InputValidator.validateTimeFormat(time, DateManager.now())
+        val newTime = DateTimeParser.mergeDateAndTime(time)
+        val record = RecordManager.addRecord(nickname, newTime)
     }
 }

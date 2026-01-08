@@ -1,7 +1,6 @@
 package attendance.util
 
 import attendance.constant.message.ErrorMessage
-import attendance.model.Record
 import attendance.service.RecordManager
 
 object RecordValidator {

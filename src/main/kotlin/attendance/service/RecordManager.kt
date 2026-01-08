@@ -27,6 +27,13 @@ object RecordManager {
         }
     }
 
+    fun addRecord(nickname: String, time: LocalDateTime): Record {
+        val status = getAttendanceStatus(time)
+        val record = Record(nickname, time, status)
+        records.add(record)
+        return record
+    }
+
     private fun getAttendanceStatus(datetime: LocalDateTime): Status {
         val dayOfWeek = datetime.dayOfWeek
         val start = if (dayOfWeek == DayOfWeek.MONDAY) datetime.withHour(13).withMinute(0)
