@@ -22,8 +22,18 @@ object OutputView {
         val status = record.status
         val dayOfWeekKR = getDayOfWeekKR(recordTime)
         val dateFormatter = DateTimeFormatter.ofPattern("MM월 d일")
-        val timeFormatter = DateTimeFormatter.ofPattern("hh:mm")
+        val timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
         println("${recordTime.format(dateFormatter)} $dayOfWeekKR ${recordTime.format(timeFormatter)} $status")
+    }
+
+    fun printModifyRecord(records: Pair<Record, Record>) {
+        val recordTime = records.first.datetime
+        val status = records.first.status
+        val dayOfWeekKR = getDayOfWeekKR(recordTime)
+        val dateFormatter = DateTimeFormatter.ofPattern("MM월 d일")
+        val timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
+        println("${recordTime.format(dateFormatter)} $dayOfWeekKR ${recordTime.format(timeFormatter)} $status " +
+                "-> ${records.second.datetime.format(timeFormatter)} ${records.second.status}")
     }
 
     private fun getDayOfWeekKR(datetime: LocalDateTime): String {
