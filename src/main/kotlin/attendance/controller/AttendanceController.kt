@@ -38,6 +38,6 @@ class AttendanceController {
             OutputView.printWithTodayDate(ErrorMessage.IS_HOLIDAY.toString())
             return
         }
-
+        val nickname = InputView.input(InputMessage.ADD_NICKNAME.toString())
     }
 }

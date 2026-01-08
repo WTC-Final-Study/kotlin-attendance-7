@@ -1,6 +1,5 @@
 package attendance.view
 
-import attendance.constant.message.InputMessage
 import camp.nextstep.edu.missionutils.Console
 
 object InputView {

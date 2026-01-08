@@ -1,7 +1,8 @@
 package attendance.constant.message
 
 enum class InputMessage(val text: String) {
-    FEATURE("1. 출석 확인\n2. 출석 수정\n3. 크루별 출석 기록 확인\n4. 제적 위험자 확인\nQ. 종료");
+    FEATURE("1. 출석 확인\n2. 출석 수정\n3. 크루별 출석 기록 확인\n4. 제적 위험자 확인\nQ. 종료"),
+    ADD_NICKNAME("닉네임을 입력해 주세요.");
 
     override fun toString(): String {
         return text

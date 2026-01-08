@@ -13,7 +13,7 @@ object DateManager {
     }
 
     fun isHoliday(): Boolean {
-        val today = DateManager.now()
+        val today = DateManager.now().plusDays(1)
         if(today.dayOfWeek == DayOfWeek.SATURDAY || today.dayOfWeek == DayOfWeek.SUNDAY
             || today.dayOfMonth == 25) return true
         return false
