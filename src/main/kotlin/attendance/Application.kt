@@ -1,5 +1,8 @@
 package attendance
 
+import attendance.controller.AttendanceController
+import attendance.service.RecordManager
+
 fun main() {
-    // TODO: 프로그램 구현
+    AttendanceController().run()
 }
