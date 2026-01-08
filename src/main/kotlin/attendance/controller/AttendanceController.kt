@@ -85,5 +85,6 @@ class AttendanceController {
         val records = RecordManager.getUserRecords(nickname)
         val statCount = StatManager.calcStatWithNickname(nickname, records)
         OutputView.printStatCount(statCount)
+        OutputView.printWarn(statCount)
     }
 }

@@ -34,8 +34,10 @@ object OutputView {
         val dayOfWeekKR = getDayOfWeekKR(recordTime)
         val dateFormatter = DateTimeFormatter.ofPattern("MM월 d일")
         val timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
-        println("${recordTime.format(dateFormatter)} $dayOfWeekKR ${recordTime.format(timeFormatter)} $status " +
-                "-> ${records.second.datetime.format(timeFormatter)} ${records.second.state}")
+        println(
+            "${recordTime.format(dateFormatter)} $dayOfWeekKR ${recordTime.format(timeFormatter)} $status " +
+                    "-> ${records.second.datetime.format(timeFormatter)} ${records.second.state}"
+        )
     }
 
     fun printRecordTitle(nickname: String) {
@@ -68,9 +70,19 @@ object OutputView {
         println(OutputMessage.NOSHOW.toString().format(count.noShow))
     }
 
+    fun printWarn(count: StatCount) {
+        println()
+        val warnCount = count.noShow + (count.late / 3)
+        when {
+            warnCount > 5 -> println(OutputMessage.OUT.toString())
+            warnCount >= 3 -> println(OutputMessage.TALK.toString())
+            warnCount >= 2 -> println(OutputMessage.WARN.toString())
+        }
+    }
+
     private fun getDayOfWeekKR(datetime: LocalDateTime): String {
         val dayOfWeek = datetime.dayOfWeek
-        when(dayOfWeek) {
+        when (dayOfWeek) {
             DayOfWeek.MONDAY -> return "월요일"
             DayOfWeek.TUESDAY -> return "화요일"
             DayOfWeek.WEDNESDAY -> return "수요일"

@@ -5,7 +5,10 @@ enum class OutputMessage(val text: String) {
     RECORD_LIST("이번 달 %s의 출석 기록입니다."),
     ATTENDANCE("출석: %s회"),
     LATE("지각: %s회"),
-    NOSHOW("결석: %s회");
+    NOSHOW("결석: %s회"),
+    OUT("제적 대상자입니다."),
+    TALK("면담 대상자입니다."),
+    WARN("경고 대상자입니다.");
 
     override fun toString(): String {
         return text
