@@ -47,5 +47,6 @@ class AttendanceController {
         InputValidator.validateTimeFormat(time, DateManager.now())
         val newTime = DateTimeParser.mergeDateAndTime(time)
         val record = RecordManager.addRecord(nickname, newTime)
+        OutputView.printNewRecord(record)
     }
 }

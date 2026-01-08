@@ -1,6 +1,7 @@
 package attendance.view
 
 import attendance.constant.message.OutputMessage
+import attendance.model.Record
 import attendance.util.DateManager
 import java.time.DayOfWeek
 import java.time.LocalDateTime
@@ -14,6 +15,15 @@ object OutputView {
         val dateFormatter = DateTimeFormatter.ofPattern("MM월 d일")
         val todayString = "${today.format(dateFormatter)} $dayOfWeekKR"
         println(text.format(todayString))
+    }
+
+    fun printNewRecord(record: Record) {
+        val recordTime = record.datetime
+        val status = record.status
+        val dayOfWeekKR = getDayOfWeekKR(recordTime)
+        val dateFormatter = DateTimeFormatter.ofPattern("MM월 d일")
+        val timeFormatter = DateTimeFormatter.ofPattern("hh:mm")
+        println("${recordTime.format(dateFormatter)} $dayOfWeekKR ${recordTime.format(timeFormatter)} $status")
     }
 
     private fun getDayOfWeekKR(datetime: LocalDateTime): String {
