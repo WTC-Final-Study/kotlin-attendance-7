@@ -42,5 +42,6 @@ class AttendanceController {
         val nickname = InputView.input(InputMessage.ADD_NICKNAME.toString())
         RecordValidator.validateNickname(nickname)
         RecordValidator.validateNoCheck(nickname)
+        val time = InputView.input(InputMessage.ADD_TIME.toString())
     }
 }
