@@ -90,8 +90,8 @@ class AttendanceController {
     }
 
     private fun printOut() {
-        OutputView.printOutList()
         val users = RecordManager.getAllUsers()
         val outList = StatManager.calcWarnList(RecordManager.getAllRecords(), users)
+        OutputView.printOutList(outList)
     }
 }

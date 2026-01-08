@@ -1,7 +1,9 @@
 package attendance.view
 
+import attendance.constant.OutState
 import attendance.constant.State
 import attendance.constant.message.OutputMessage
+import attendance.model.Out
 import attendance.model.Record
 import attendance.model.StatCount
 import attendance.util.DateManager
@@ -80,8 +82,32 @@ object OutputView {
         }
     }
 
-    fun printOutList() {
+    fun printOutList(outList: List<Out>) {
         println(OutputMessage.OUT_TITLE.toString())
+        val outFilter = outList.filter { it.state == OutState.OUT }
+        val talkFilter = outList.filter { it.state == OutState.TALK }
+        val warnFilter = outList.filter { it.state == OutState.WARN }
+        printOutTarget(outFilter)
+        printTalkTarget(talkFilter)
+        printWarnTarget(warnFilter)
+    }
+
+    private fun printOutTarget(out: List<Out>) {
+        out.sortedByDescending { it.lateCount + it.noShowCount }.forEach {
+            println("- ${it.nickname}: 결석 ${it.noShowCount}회, 지각 ${it.lateCount}회 (제적)")
+        }
+    }
+
+    private fun printTalkTarget(out: List<Out>) {
+        out.sortedByDescending { it.lateCount + it.noShowCount }.forEach {
+            println("- ${it.nickname}: 결석 ${it.noShowCount}회, 지각 ${it.lateCount}회 (면담)")
+        }
+    }
+
+    private fun printWarnTarget(out: List<Out>) {
+        out.sortedByDescending { it.lateCount + it.noShowCount }.forEach {
+            println("- ${it.nickname}: 결석 ${it.noShowCount}회, 지각 ${it.lateCount}회 (경고)")
+        }
     }
 
     private fun getDayOfWeekKR(datetime: LocalDateTime): String {
