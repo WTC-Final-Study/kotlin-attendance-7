@@ -20,6 +20,7 @@ class AttendanceController {
             if(feature == "q" || feature == "Q") break
             when(feature.toInt()) {
                 1 -> addRecord()
+                2 -> modifyRecord()
             }
         }
     }
@@ -48,5 +49,9 @@ class AttendanceController {
         val newTime = DateTimeParser.mergeDateAndTime(time)
         val record = RecordManager.addRecord(nickname, newTime)
         OutputView.printNewRecord(record)
+    }
+
+    private fun modifyRecord() {
+        val nickname = InputView.input(InputMessage.MODIFY_NICKNAME.toString())
     }
 }
