@@ -16,4 +16,10 @@ object RecordValidator {
         val filter = records.filter { it.name == nickname && it.datetime.dayOfMonth == day }
         require(filter.isEmpty()) { ErrorMessage.ALREADY_CHECK.toString() }
     }
+
+    fun validateExistRecord(nickname: String, day: String) {
+        val records = RecordManager.getRecords()
+        val filter = records.filter { it.name == nickname && it.datetime.dayOfMonth == day.toInt() }
+        require(filter.isNotEmpty()) { ErrorMessage.RECORD_NO_EXIST.toString() }
+    }
 }
