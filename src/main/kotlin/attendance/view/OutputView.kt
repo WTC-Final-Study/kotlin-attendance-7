@@ -80,6 +80,10 @@ object OutputView {
         }
     }
 
+    fun printOutList() {
+        println(OutputMessage.OUT_TITLE.toString())
+    }
+
     private fun getDayOfWeekKR(datetime: LocalDateTime): String {
         val dayOfWeek = datetime.dayOfWeek
         when (dayOfWeek) {

@@ -23,6 +23,7 @@ class AttendanceController {
                 1 -> addRecord()
                 2 -> modifyRecord()
                 3 -> printRecord()
+                4 -> printOut()
             }
         }
     }
@@ -83,8 +84,14 @@ class AttendanceController {
 
     private fun printStat(nickname: String) {
         val records = RecordManager.getUserRecords(nickname)
-        val statCount = StatManager.calcStatWithNickname(nickname, records)
+        val statCount = StatManager.calcStatWithNickname(records)
         OutputView.printStatCount(statCount)
         OutputView.printWarn(statCount)
+    }
+
+    private fun printOut() {
+        OutputView.printOutList()
+        val users = RecordManager.getAllUsers()
+        val outList = StatManager.calcWarnList(RecordManager.getAllRecords(), users)
     }
 }

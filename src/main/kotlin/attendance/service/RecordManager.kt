@@ -17,6 +17,12 @@ object RecordManager {
         return records.filter { it.name == nickname }
     }
 
+    fun getAllUsers(): List<String> {
+        val users = mutableSetOf<String>()
+        records.forEach { users.add(it.name) }
+        return users.toList()
+    }
+
     fun getRecordWithDay(nickname: String, day: Int): Record? {
         return records.firstOrNull { it.name == nickname && it.datetime.dayOfMonth == day }
     }
