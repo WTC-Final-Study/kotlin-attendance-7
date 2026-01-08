@@ -86,4 +86,28 @@ class InputValidatorTest {
             InputValidator.validateTimeFormat(input, DateManager.now())
         }
     }
+
+    @Test
+    fun `날짜가 문자로 입력되면 예외가 발생한다`() {
+        assertThrows<IllegalArgumentException> {
+            val input = "ds"
+            InputValidator.validateDayFormat(input)
+        }
+    }
+
+    @Test
+    fun `날짜가 1~31 범위가 아니면 예외가 발생한다`() {
+        assertThrows<IllegalArgumentException> {
+            val input = "45"
+            InputValidator.validateDayFormat(input)
+        }
+    }
+
+    @Test
+    fun `날짜가 정상 입력되면 예외가 발생하지 않는다`() {
+        assertDoesNotThrow {
+            val input = "3"
+            InputValidator.validateDayFormat(input)
+        }
+    }
 }
