@@ -1,6 +1,8 @@
 package attendance.controller
 
+import attendance.constant.message.InputMessage
 import attendance.service.RecordManager
+import attendance.view.InputView
 import attendance.view.OutputView
 
 class AttendanceController {
@@ -16,6 +18,6 @@ class AttendanceController {
 
     private fun inputFeature() {
         OutputView.welcome()
-
+        val input = InputView.input(InputMessage.FEATURE.toString())
     }
 }
