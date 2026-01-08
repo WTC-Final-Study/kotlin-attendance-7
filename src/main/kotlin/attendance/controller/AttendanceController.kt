@@ -21,6 +21,7 @@ class AttendanceController {
             when(feature.toInt()) {
                 1 -> addRecord()
                 2 -> modifyRecord()
+                3 -> printRecord()
             }
         }
     }
@@ -41,7 +42,7 @@ class AttendanceController {
             OutputView.printWithTodayDate(ErrorMessage.IS_HOLIDAY.toString())
             return
         }
-        val nickname = InputView.input(InputMessage.ADD_NICKNAME.toString())
+        val nickname = InputView.input(InputMessage.NICKNAME.toString())
         RecordValidator.validateNickname(nickname)
         RecordValidator.validateNoCheck(nickname)
         val time = InputView.input(InputMessage.ADD_TIME.toString())
@@ -62,5 +63,9 @@ class AttendanceController {
         val modifyTime = DateTimeParser.mergeDateAndTime(time, DateManager.now().withDayOfYear(day.toInt()))
         val records = RecordManager.modifyRecord(nickname, modifyTime)
         OutputView.printModifyRecord(records)
+    }
+
+    private fun printRecord() {
+        val nickname = InputView.input(InputMessage.NICKNAME.toString())
     }
 }
